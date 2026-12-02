@@ -100,7 +100,18 @@ const code = occasion.colourCode;
             fetchpriority="high"
             decoding="async"
           />
+          <video
+            class="ohead__film"
+            src={occasion.film.video}
+            poster={occasion.film.poster}
+            autoplay
+            muted
+            loop
+            playsinline
+            aria-hidden="true"
+          />
         </div>
+        <figcaption class="ohead__cap">{occasion.film.caption} · Film: {occasion.film.credit}</figcaption>
         <span class="ohead__keystone" aria-hidden="true"></span>
       </figure>
     </div>
@@ -358,6 +369,35 @@ const code = occasion.colourCode;
     object-fit: cover;
     object-position: 50% 25%;
     border-radius: 50% 50% 4px 4px / 36% 36% 1.5% 1.5%;
+  }
+
+  /* The occasion's film plays in the arch, over the photograph. */
+  .ohead__frame {
+    position: relative;
+  }
+
+  .ohead__film {
+    position: absolute;
+    inset: 0.5rem;
+    width: calc(100% - 1rem);
+    height: calc(100% - 1rem);
+    object-fit: cover;
+    border-radius: 50% 50% 4px 4px / 36% 36% 1.5% 1.5%;
+  }
+
+  .ohead__cap {
+    margin-top: 0.7rem;
+    text-align: center;
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(246, 239, 228, 0.55);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ohead__film {
+      display: none;
+    }
   }
 
   .ohead__keystone {

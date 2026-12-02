@@ -1,60 +1,144 @@
 ---
-import { OCCASIONS } from "@jaiisha/catalogue";
-
 /**
- * Hero — the cinema.
+ * Hero — the hands.
  *
- * One photograph fills the whole first screen, edge to edge, and the words sit
- * over it on a wash of wine silk. Five occasions take turns. Each new
- * photograph does not fade in: it falls into place in six vertical pleats,
- * alternately from above and below, the way the pleats of a saree drop when
- * it is let go — the one transition on the page that could only belong to a
- * saree shop.
+ * The first screen belongs to the people who make the saree, not to the
+ * person who buys it. Five real scenes from India's handlooms — Varanasi,
+ * Assam, Pochampally — fill the screen in black and white. Only the silk
+ * keeps its colour: a few seconds into each scene the red (or the gold) of
+ * the cloth on the loom bleeds back in, so the eye goes from the weaver to
+ * the thing in their hands.
  *
- *   left        the claim, and the line of tradition for the live occasion
- *   right edge  the occasion's name in Hindi, drawn tall and hollow in gold
- *   foot        five numbered occasions, each with its clock, then the ticker
+ * That effect is a small WebGL shader over the real photograph or film: it
+ * greys every pixel except those near the scene's silk hue. Scenes change
+ * with a weft wipe — rows of the new picture are carried across by a gold
+ * thread, back and forth, the way a shuttle carries the weft.
  *
- * One index drives all of it. Scenes come from the catalogue taxonomy
- * (OCCASIONS), so the copy cannot drift from the shop. Under
- * prefers-reduced-motion nothing advances on its own and nothing decorative
- * moves; the occasions still change when chosen.
+ *   left        the claim, then the live scene: place, weave, who weaves it,
+ *               and what the cloth means where it is worn
+ *   right edge  the scene's word in Hindi, tall and hollow in gold
+ *   foot        five numbered scenes, each with its clock, then the ticker
+ *
+ * Without WebGL the same media shows through a CSS greyscale filter (no
+ * colour hold), so nothing is lost but the trick. Under
+ * prefers-reduced-motion nothing advances on its own, films do not play and
+ * the colour is simply there.
  */
 
-/* Each occasion's name as it is said at home. */
-const DEVA: Record<string, string> = {
-  "wedding-bridal": "विवाह",
-  festive: "त्योहार",
-  "party-celebration": "उत्सव",
-  "traditional-functions": "पूजा",
-  gifting: "उपहार",
+type Scene = {
+  key: string;
+  kind: "video" | "image";
+  src: string;
+  poster?: string;
+  /* Hues (0–1) that keep their colour; everything else goes grey. */
+  hues: number[];
+  /* How saturated a pixel must be to count as silk (default 0.45). */
+  sat?: number;
+  /* Where the picture is anchored when cropped (0–1, x then y). */
+  focus: [number, number];
+  place: string;
+  weave: string;
+  deva: string;
+  weavers: string;
+  worn: string;
+  alt: string;
+  credit: string;
 };
 
-const scenes = OCCASIONS.map((o) => ({
-  slug: o.slug,
-  name: o.name,
-  tradition: o.tradition,
-  accent: o.accent,
-  image: o.image,
-  imageAlt: o.imageAlt,
-  deva: DEVA[o.slug] ?? o.name,
-}));
-
-/* The pleats a photograph falls in as. */
-const PLEATS = 6;
-
-/* The ticker: what the cloth carries, in the language it carries it in. */
-const values = [
-  { deva: "अखण्ड", en: "Unstitched, and therefore whole" },
-  { deva: "सौभाग्य", en: "Red for a long married life" },
-  { deva: "शुद्ध", en: "Pure silk, fit for a temple" },
-  { deva: "गंगा", en: "Woven on the banks of the Ganga" },
-  { deva: "विरासत", en: "Inherited, never replaced" },
-  { deva: "सोलह शृंगार", en: "The first of a bride's adornments" },
-  { deva: "हस्तकला", en: "Two weavers, three weeks, one saree" },
+const scenes: Scene[] = [
+  {
+    key: "zari",
+    kind: "video",
+    src: "/media/weavers/brocade-loom.mp4",
+    poster: "/img/weavers/brocade-loom.jpg",
+    hues: [0.13],
+    sat: 0.72,
+    focus: [0.5, 0.5],
+    place: "The brocade loom",
+    weave: "Gold, by hand",
+    deva: "ज़री",
+    weavers:
+      "Zari is laid into the silk one motif at a time. Every small butti on this loom is a pass of the weaver's hand, and a saree carries hundreds of them.",
+    worn: "It is why a Banarasi catches the lamplight at a wedding, and why it is handed down rather than given away.",
+    alt: "A weaver bent over a silk brocade on the loom, rows of small gold zari motifs woven in, a spool of gold thread above.",
+    credit: "Film: Mahmudul Hasan / Pexels",
+  },
+  {
+    key: "banarasi",
+    kind: "video",
+    src: "/media/weavers/banarasi-loom.mp4",
+    poster: "/img/weavers/banarasi-loom.jpg",
+    hues: [0.985],
+    focus: [0.55, 0.6],
+    place: "The Banarasi tradition",
+    weave: "Family work",
+    deva: "बनारसी",
+    weavers:
+      "One weaver throws the shuttle, another lifts the pattern threads, the children learn by watching. In Varanasi this craft is carried largely by Ansari families, generation after generation.",
+    worn: "In Uttar Pradesh it is the first of a bride's adornments, and the saree a mother keeps for her daughter.",
+    alt: "A weaver's hands passing red silk through a jacquard handloom; the punch cards that hold the pattern hang behind.",
+    credit: "Film: Kowsar Ahmed / Pexels",
+  },
+  {
+    key: "her-hands",
+    kind: "video",
+    src: "/media/weavers/woman-weaving.mp4",
+    poster: "/img/weavers/woman-weaving.jpg",
+    hues: [0.95, 0.985],
+    focus: [0.6, 0.5],
+    place: "Women at the loom",
+    weave: "Her hands",
+    deva: "हाथ",
+    weavers:
+      "Women dress the warp, wind the bobbins and, more and more, sit at the loom themselves. Their names are still the least likely to reach the label.",
+    worn: "When you buy handloom, ask whose hands made it. Every saree we send names its loom.",
+    alt: "A woman seated at a handloom by a window, weaving a length of pink and red silk.",
+    credit: "Film: Mike Sangma / Pexels",
+  },
+  {
+    key: "assam-home",
+    kind: "image",
+    src: "/img/weavers/assam-family-loom.jpg",
+    hues: [0.985],
+    focus: [0.55, 0.85],
+    place: "Rural Assam",
+    weave: "The loom at home",
+    deva: "करघा",
+    weavers:
+      "In Assam a loom stands beneath almost every house, and the weaving is mostly done by women, between the harvest and the housework, with the children close by.",
+    worn: "What comes off it is worn at Bihu and at weddings, and woven for the women of the family first.",
+    alt: "Two women at a bamboo handloom under a house in rural Assam, a long red cloth on the loom, a small child watching.",
+    credit: "Photo: Rohit Dey / Unsplash",
+  },
+  {
+    key: "assam-village",
+    kind: "image",
+    src: "/img/weavers/assam-weaving-village.jpg",
+    hues: [0.985, 0.37],
+    focus: [0.45, 0.55],
+    place: "A weaving village, Assam",
+    weave: "The craft, shared",
+    deva: "गाँव",
+    weavers:
+      "Nobody weaves alone. Neighbours wind the bobbins, daughters learn at the next loom, and the skill passes down the lane, not through a school.",
+    worn: "This is who a handwoven saree really belongs to. They come first in the cloth, so they come first on this page.",
+    alt: "A group of women and a child talking in a village lane beside a raised bamboo loom house in Assam.",
+    credit: "Photo: Rohit Dey / Unsplash",
+  },
 ];
 
-const zariWord = "remember".split("");
+/* The ticker: what the cloth carries, and who carries it. */
+const values = [
+  { deva: "कारीगर", en: "The weaver comes first" },
+  { deva: "हस्तकला", en: "Two weavers, three weeks, one saree" },
+  { deva: "अखण्ड", en: "Unstitched, and therefore whole" },
+  { deva: "विरासत", en: "Inherited, never replaced" },
+  { deva: "करघा", en: "A loom under every house in Assam" },
+  { deva: "गंगा", en: "Woven on the banks of the Ganga" },
+  { deva: "सौभाग्य", en: "Red for a long married life" },
+];
+
+const handsWord = "hands".split("");
 const pad = (n: number) => String(n).padStart(2, "0");
 ---
 
@@ -89,75 +173,93 @@ const pad = (n: number) => String(n).padStart(2, "0");
   }
 </script>
 
-
-<section class="hero" aria-labelledby="hero-title" data-hero style={`--accent:${scenes[0].accent}`}>
-  <!-- ================= the picture: one layer per occasion, cut into pleats ================= -->
+<section class="hero" aria-labelledby="hero-title" data-hero>
+  <!-- ================= the picture =================
+       The media elements are the source of truth. With WebGL they are drawn
+       into the canvas (greyed, silk held in colour) and hidden; without it
+       they show directly through a greyscale filter. -->
   <div class="screen" aria-hidden="true">
     {
-      scenes.map((s, i) => (
-        <div class:list={["layer", i === 0 && "is-on"]} data-layer={i}>
-          {Array.from({ length: PLEATS }).map((_, p) => (
-            <div class="pleat" style={`--p:${p}`}>
-              <img
-                src={s.image}
-                alt=""
-                width="1600"
-                height="2400"
-                fetchpriority={i === 0 ? "high" : "low"}
-                decoding="async"
-              />
-            </div>
-          ))}
-        </div>
-      ))
+      scenes.map((s, i) =>
+        s.kind === "video" ? (
+          <video
+            class:list={["media", i === 0 && "is-on"]}
+            data-media={i}
+            src={s.src}
+            poster={s.poster}
+            muted
+            loop
+            playsinline
+            preload={i === 0 ? "auto" : "none"}
+            style={`--fx:${s.focus[0] * 100}%;--fy:${s.focus[1] * 100}%`}
+          />
+        ) : (
+          <img
+            class:list={["media", i === 0 && "is-on"]}
+            data-media={i}
+            src={s.src}
+            alt=""
+            width="2000"
+            height="1333"
+            fetchpriority={i === 0 ? "high" : "low"}
+            loading={i === 0 ? "eager" : "lazy"}
+            decoding="async"
+            style={`--fx:${s.focus[0] * 100}%;--fy:${s.focus[1] * 100}%`}
+          />
+        ),
+      )
     }
+    <canvas class="screen__gl" data-gl></canvas>
     <div class="screen__shade"></div>
     <div class="screen__grain"></div>
   </div>
 
-  <!-- The live photograph, described once for screen readers. -->
-  <p class="visually-hidden" data-alt>{scenes[0].imageAlt}</p>
+  <!-- The live picture, described once for screen readers. -->
+  <p class="visually-hidden" data-alt>{scenes[0].alt}</p>
 
   <!-- ================= the words ================= -->
   <div class="shell hero__grid">
     <div class="copy">
       <p class="copy__eyebrow rise" style="--d:0ms">
         <span class="copy__dot" aria-hidden="true"></span>
-        Handwoven in Varanasi, since the 1400s
+        Handwoven by India's weaving families
       </p>
 
       <h1 class="copy__title" id="hero-title">
-        <span class="line"><span class="line__in" style="--d:80ms">For the days</span></span>
+        <span class="line"><span class="line__in" style="--d:80ms">Every six yards</span></span>
+        <span class="line"><span class="line__in" style="--d:190ms">begins with a pair</span></span>
         <span class="line"
-          ><span class="line__in" style="--d:190ms"
-            >you'll <em class="zari" aria-label="remember"
-              >{zariWord.map((c, i) => <span class="zari__c" style={`--c:${i}`} aria-hidden="true">{c}</span>)}</em
-            >,</span
+          ><span class="line__in" style="--d:300ms"
+            >of <em class="zari" aria-label="hands"
+              >{handsWord.map((c, i) => <span class="zari__c" style={`--c:${i}`} aria-hidden="true">{c}</span>)}</em
+            >.</span
           ></span
         >
-        <span class="line"><span class="line__in" style="--d:300ms">silk you'll keep.</span></span>
       </h1>
 
       <div class="now rise" style="--d:460ms">
         <p class="now__label">
-          Worn today for
-          <span class="now__name" data-name>{scenes[0].name}</span>
+          <span data-place>{scenes[0].place}</span>
+          <span class="now__sep" aria-hidden="true">·</span>
+          <span class="now__name" data-weave>{scenes[0].weave}</span>
         </p>
-        <p class="now__tradition" data-tradition>{scenes[0].tradition}</p>
+        <p class="now__weavers" data-weavers>{scenes[0].weavers}</p>
+        <p class="now__worn" data-worn>{scenes[0].worn}</p>
+        <p class="now__credit" data-credit>{scenes[0].credit}</p>
       </div>
 
       <div class="copy__actions rise" style="--d:600ms">
-        <a class="btn btn--gold copy__cta" href={`/occasion/${scenes[0].slug}`} data-link>
-          <span data-link-label>Shop {scenes[0].name.toLowerCase()}</span>
+        <a class="btn btn--gold copy__cta" href="/craft#weavers">
+          <span>Meet the weavers</span>
           <svg viewBox="0 0 24 24" aria-hidden="true"
             ><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" /></svg
           >
         </a>
-        <a class="btn copy__alt" href="/sarees">Every saree</a>
+        <a class="btn copy__alt" href="/sarees">Shop handwoven</a>
       </div>
     </div>
 
-    <!-- The occasion's name in Hindi, tall and hollow, down the right edge. -->
+    <!-- The scene's word in Hindi, tall and hollow, down the right edge. -->
     <div class="deva" aria-hidden="true">
       {
         scenes.map((s, i) => (
@@ -169,9 +271,9 @@ const pad = (n: number) => String(n).padStart(2, "0");
     </div>
   </div>
 
-  <!-- ================= the occasions ================= -->
+  <!-- ================= the scenes ================= -->
   <div class="shell reel rise" style="--d:720ms">
-    <div class="reel__list" role="tablist" aria-label="Choose an occasion" data-tabs>
+    <div class="reel__list" role="tablist" aria-label="Choose a loom" data-tabs>
       {
         scenes.map((s, i) => (
           <button
@@ -184,23 +286,24 @@ const pad = (n: number) => String(n).padStart(2, "0");
           >
             <span class="reel__clock" aria-hidden="true"><i /></span>
             <span class="reel__no">{pad(i + 1)}</span>
-            <span class="reel__name">{s.name}</span>
+            <span class="reel__name">{s.weave}</span>
+            <span class="reel__place">{s.place}</span>
           </button>
         ))
       }
     </div>
     <div class="reel__nav">
-      <button class="reel__arrow" type="button" aria-label="Previous occasion" data-step="-1">
+      <button class="reel__arrow" type="button" aria-label="Previous loom" data-step="-1">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.5" /></svg>
       </button>
-      <button class="reel__arrow" type="button" aria-label="Next occasion" data-step="1">
+      <button class="reel__arrow" type="button" aria-label="Next loom" data-step="1">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" /></svg>
       </button>
     </div>
   </div>
 
   <!-- ================= the ticker ================= -->
-  <div class="values" aria-label="What a Banarasi carries">
+  <div class="values" aria-label="What a handwoven saree carries">
     <div class="values__track">
       {
         [0, 1].map((dup) => (
@@ -223,48 +326,313 @@ const pad = (n: number) => String(n).padStart(2, "0");
     data-scenes
     set:html={JSON.stringify(
       scenes.map((s) => ({
-        slug: s.slug,
-        name: s.name,
-        tradition: s.tradition,
-        accent: s.accent,
-        alt: s.imageAlt,
+        kind: s.kind,
+        hues: s.hues,
+        sat: s.sat ?? 0.45,
+        focus: s.focus,
+        place: s.place,
+        weave: s.weave,
+        weavers: s.weavers,
+        worn: s.worn,
+        alt: s.alt,
+        credit: s.credit,
       })),
     )}
   />
 </section>
 
 <script>
+  import { HOLD_GLSL } from "../lib/silkHold.ts";
+
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  type Scene = {
+    kind: "video" | "image";
+    hues: number[];
+    sat: number;
+    focus: [number, number];
+    place: string;
+    weave: string;
+    weavers: string;
+    worn: string;
+    alt: string;
+    credit: string;
+  };
+
+  /* ================================================================== *
+   * The shader: greyscale everything except the silk, and carry each new
+   * scene in on a weft wipe.
+   * ================================================================== */
+  const VERT = `
+    attribute vec2 p;
+    varying vec2 uv;
+    void main() { uv = p * 0.5 + 0.5; gl_Position = vec4(p, 0.0, 1.0); }
+  `;
+
+  const FRAG = `
+    precision mediump float;
+    varying vec2 uv;
+    uniform sampler2D uA, uB;
+    uniform vec2 uRes, uSizeA, uSizeB, uFocA, uFocB;
+    uniform vec2 uHueA, uHueB;      // two hues per scene; < 0 means unused
+    uniform float uSatA, uSatB;     // saturation a pixel needs to count as silk
+    uniform float uHoldA, uHoldB;   // how much colour has come back, 0..1
+    uniform float uZoomA, uZoomB;   // slow push, 1 = none
+    uniform float uT;               // transition A -> B, 0..1
+    uniform float uTime;
+    uniform vec2 uDrift;            // pointer parallax, -1..1
+
+    vec2 cover(vec2 st, vec2 size, vec2 foc, float zoom) {
+      float rc = uRes.x / uRes.y;
+      float rm = size.x / size.y;
+      vec2 s = rc > rm ? vec2(1.0, rm / rc) : vec2(rc / rm, 1.0);
+      s /= zoom;
+      vec2 off = (1.0 - s) * foc + uDrift * (1.0 - s) * 0.18;
+      return clamp(off + st * s, 0.0, 1.0);
+    }
+
+    ${HOLD_GLSL}
+
+    void main() {
+      vec3 a = hold(texture2D(uA, cover(uv, uSizeA, uFocA, uZoomA)).rgb, uHueA, uSatA, uHoldA);
+      vec3 col = a;
+
+      if (uT > 0.0) {
+        vec3 b = hold(texture2D(uB, cover(uv, uSizeB, uFocB, uZoomB)).rgb, uHueB, uSatB, uHoldB);
+        // weft rows, from the top, each one crossing the other way
+        float rows = 12.0;
+        float r = floor((1.0 - uv.y) * rows);
+        float along = mod(r, 2.0) < 0.5 ? uv.x : 1.0 - uv.x;
+        float edge = clamp(uT * 1.6 - (r / rows) * 0.6, 0.0, 1.0);
+        float m = step(along, edge);
+        col = mix(a, b, m);
+        // the gold thread riding the leading edge of each row
+        float live = step(0.001, edge) * step(edge, 0.999);
+        float thread = live * (1.0 - smoothstep(0.0, 0.006, abs(along - edge)));
+        col = mix(col, vec3(0.96, 0.82, 0.5), thread * 0.95);
+      }
+
+      // a fine film grain so the grey reads as film, not as a filter
+      float g = fract(sin(dot(uv * uRes + uTime * 61.0, vec2(12.9898, 78.233))) * 43758.5453);
+      col += (g - 0.5) * 0.035;
+
+      gl_FragColor = vec4(col, 1.0);
+    }
+  `;
 
   (() => {
     const hero = document.querySelector<HTMLElement>("[data-hero]");
     if (!hero) return;
 
-    type Scene = { slug: string; name: string; tradition: string; accent: string; alt: string };
     let scenes: Scene[] = [];
     try {
       scenes = JSON.parse(hero.querySelector("[data-scenes]")?.textContent ?? "[]") as Scene[];
     } catch {
       return;
     }
-    if (scenes.length < 2) return;
+    if (!scenes.length) return;
 
-    const layers = [...hero.querySelectorAll<HTMLElement>("[data-layer]")];
+    const media = [...hero.querySelectorAll<HTMLImageElement | HTMLVideoElement>("[data-media]")];
     const tabs = [...hero.querySelectorAll<HTMLButtonElement>("[data-tab]")];
     const words = [...hero.querySelectorAll<HTMLElement>("[data-deva]")];
-    const name = hero.querySelector<HTMLElement>("[data-name]");
-    const tradition = hero.querySelector<HTMLElement>("[data-tradition]");
-    const alt = hero.querySelector<HTMLElement>("[data-alt]");
-    const link = hero.querySelector<HTMLAnchorElement>("[data-link]");
-    const linkLabel = hero.querySelector<HTMLElement>("[data-link-label]");
+    const field = (k: string) => hero.querySelector<HTMLElement>(`[data-${k}]`);
+    const text = {
+      place: field("place"),
+      weave: field("weave"),
+      weavers: field("weavers"),
+      worn: field("worn"),
+      credit: field("credit"),
+    };
+    const alt = field("alt");
+    const textEls = Object.values(text).filter(Boolean) as HTMLElement[];
 
-    /* Matches the tab clock's fill duration in CSS. */
-    const HOLD = 7000;
+    const HOLD = 8000;
+    const HOLD_VIDEO = 11000;
+    const WIPE = 1400;
+    const BLOOM_DELAY = 700;
+    const BLOOM = 1600;
+
     let index = 0;
+    let prev = -1;
     let timer = 0;
     let swap = 0;
     let paused = false;
+    let visible = true;
+    let changedAt = performance.now();
 
+    /* ---------------- WebGL ---------------- */
+    const canvas = hero.querySelector<HTMLCanvasElement>("[data-gl]");
+    const gl = canvas?.getContext("webgl", { premultipliedAlpha: false, antialias: false }) ?? null;
+    let draw: (() => void) | null = null;
+
+    if (canvas && gl) {
+      const compile = (type: number, src: string) => {
+        const sh = gl.createShader(type)!;
+        gl.shaderSource(sh, src);
+        gl.compileShader(sh);
+        if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(sh) ?? "shader");
+        return sh;
+      };
+      try {
+        const prog = gl.createProgram()!;
+        gl.attachShader(prog, compile(gl.VERTEX_SHADER, VERT));
+        gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, FRAG));
+        gl.linkProgram(prog);
+        if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error("link");
+        gl.useProgram(prog);
+
+        const buf = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+        const loc = gl.getAttribLocation(prog, "p");
+        gl.enableVertexAttribArray(loc);
+        gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+
+        const U = (n: string) => gl.getUniformLocation(prog, n);
+        const u = {
+          A: U("uA"), B: U("uB"), res: U("uRes"),
+          sizeA: U("uSizeA"), sizeB: U("uSizeB"), focA: U("uFocA"), focB: U("uFocB"),
+          hueA: U("uHueA"), hueB: U("uHueB"), satA: U("uSatA"), satB: U("uSatB"), holdA: U("uHoldA"), holdB: U("uHoldB"),
+          zoomA: U("uZoomA"), zoomB: U("uZoomB"), t: U("uT"), time: U("uTime"), drift: U("uDrift"),
+        };
+        gl.uniform1i(u.A, 0);
+        gl.uniform1i(u.B, 1);
+
+        /* One texture per scene, refreshed every frame for films. */
+        gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+        const tex = media.map(() => {
+          const t = gl.createTexture()!;
+          gl.bindTexture(gl.TEXTURE_2D, t);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+          gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([20, 20, 20, 255]));
+          return t;
+        });
+        const size = media.map(() => [16, 9] as [number, number]);
+        const loaded = media.map(() => false);
+
+        const ready = (el: HTMLImageElement | HTMLVideoElement) =>
+          el instanceof HTMLVideoElement ? el.readyState >= 2 : el.complete && el.naturalWidth > 0;
+
+        const upload = (i: number) => {
+          const el = media[i];
+          if (!el || !ready(el)) return;
+          if (el instanceof HTMLImageElement && loaded[i]) return;
+          gl.bindTexture(gl.TEXTURE_2D, tex[i]);
+          gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, el);
+          size[i] =
+            el instanceof HTMLVideoElement ? [el.videoWidth, el.videoHeight] : [el.naturalWidth, el.naturalHeight];
+          loaded[i] = true;
+        };
+
+        const resize = () => {
+          const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+          const w = Math.round(canvas.clientWidth * dpr);
+          const h = Math.round(canvas.clientHeight * dpr);
+          if (canvas.width !== w || canvas.height !== h) {
+            canvas.width = w;
+            canvas.height = h;
+          }
+          gl.viewport(0, 0, canvas.width, canvas.height);
+          gl.uniform2f(u.res, canvas.width, canvas.height);
+        };
+
+        const hues = (s: Scene) => [s.hues[0] ?? -1, s.hues[1] ?? -1] as const;
+        const ease = (x: number) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+        const clamp01 = (x: number) => Math.min(1, Math.max(0, x));
+        let drift = [0, 0];
+        let driftTo = [0, 0];
+
+        hero.addEventListener("pointermove", (e) => {
+          if (reduce.matches) return;
+          const r = hero.getBoundingClientRect();
+          driftTo = [((e.clientX - r.left) / r.width) * 2 - 1, ((e.clientY - r.top) / r.height) * 2 - 1];
+        });
+        hero.addEventListener("pointerleave", () => (driftTo = [0, 0]));
+
+        draw = () => {
+          resize();
+          const now = performance.now();
+          const since = now - changedAt;
+          const still = reduce.matches;
+
+          /* Transition: B is the live scene coming in over A, the old one. */
+          const wiping = prev >= 0 && !still && since < WIPE;
+          const t = wiping ? ease(clamp01(since / WIPE)) : 0;
+          const a = wiping ? prev : index;
+          const b = index;
+
+          upload(a);
+          if (wiping) upload(b);
+
+          /* Colour comes back once the scene has settled. */
+          const bloom = still ? 1 : ease(clamp01((since - (prev >= 0 ? WIPE * 0.6 : 0) - BLOOM_DELAY) / BLOOM));
+          /* A slow push on whatever is live. */
+          const zoom = (s: number) => (still ? 1.02 : 1.1 - 0.08 * ease(clamp01(s / (HOLD + WIPE))));
+
+          drift = [drift[0] + (driftTo[0] - drift[0]) * 0.05, drift[1] + (driftTo[1] - drift[1]) * 0.05];
+
+          gl.activeTexture(gl.TEXTURE0);
+          gl.bindTexture(gl.TEXTURE_2D, tex[a]);
+          gl.activeTexture(gl.TEXTURE1);
+          gl.bindTexture(gl.TEXTURE_2D, tex[b]);
+
+          const sa = scenes[a];
+          const sb = scenes[b];
+          gl.uniform2f(u.sizeA, size[a][0], size[a][1]);
+          gl.uniform2f(u.sizeB, size[b][0], size[b][1]);
+          gl.uniform2f(u.focA, sa.focus[0], 1 - sa.focus[1]);
+          gl.uniform2f(u.focB, sb.focus[0], 1 - sb.focus[1]);
+          gl.uniform2f(u.hueA, ...hues(sa));
+          gl.uniform2f(u.hueB, ...hues(sb));
+          gl.uniform1f(u.satA, sa.sat);
+          gl.uniform1f(u.satB, sb.sat);
+          /* The outgoing scene keeps its colour; the incoming one arrives grey. */
+          gl.uniform1f(u.holdA, wiping ? 1 : bloom);
+          gl.uniform1f(u.holdB, wiping ? 0 : bloom);
+          gl.uniform1f(u.zoomA, wiping ? zoom(HOLD) : zoom(since));
+          gl.uniform1f(u.zoomB, zoom(0));
+          gl.uniform1f(u.t, t);
+          gl.uniform1f(u.time, (now / 1000) % 100);
+          gl.uniform2f(u.drift, drift[0], -drift[1]);
+          gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+        };
+
+        hero.classList.add("has-gl");
+      } catch (err) {
+        console.warn("Hero: WebGL unavailable, showing greyscale media instead.", err);
+        draw = null;
+      }
+    }
+
+    let frame = 0;
+    const loop = () => {
+      frame = 0;
+      if (!visible || !draw) return;
+      draw();
+      frame = requestAnimationFrame(loop);
+    };
+    const kick = () => {
+      if (!frame && visible && draw) frame = requestAnimationFrame(loop);
+    };
+
+    /* ---------------- films ---------------- */
+    const playLive = () => {
+      media.forEach((el, i) => {
+        if (!(el instanceof HTMLVideoElement)) return;
+        const live = i === index && visible && !reduce.matches;
+        if (live) {
+          if (el.preload === "none") el.preload = "auto";
+          el.play().catch(() => {});
+        } else if (i !== prev || performance.now() - changedAt > WIPE) {
+          el.pause();
+        }
+      });
+    };
+
+    /* ---------------- the sequence ---------------- */
     const replay = (el: HTMLElement | null | undefined) => {
       if (!el) return;
       el.style.animation = "none";
@@ -277,26 +645,31 @@ const pad = (n: number) => String(n).padStart(2, "0");
       timer = 0;
     };
 
+    const holdFor = (i: number) => (scenes[i].kind === "video" ? HOLD_VIDEO : HOLD);
+
     const start = () => {
       stop();
-      if (reduce.matches || document.hidden || paused) return;
-      timer = window.setTimeout(() => show(index + 1), HOLD);
+      hero.style.setProperty("--hold", `${holdFor(index)}ms`);
+      if (reduce.matches || document.hidden || paused || !visible) return;
+      timer = window.setTimeout(() => show(index + 1), holdFor(index));
     };
 
     const show = (next: number) => {
-      const prev = index;
+      const from = index;
       index = ((next % scenes.length) + scenes.length) % scenes.length;
-      if (index === prev) return start();
+      if (index === from) return start();
+      prev = from;
+      changedAt = performance.now();
       const scene = scenes[index];
 
-      /* The outgoing photograph stays beneath while the new one's pleats fall. */
-      layers.forEach((el, i) => {
-        el.classList.toggle("is-prev", i === prev);
-        el.classList.toggle("is-on", i === index);
-      });
+      /* Warm the scene after this one so it is ready when its turn comes. */
+      const after = media[(index + 1) % media.length];
+      if (after instanceof HTMLImageElement) after.loading = "eager";
+
+      media.forEach((el, i) => el.classList.toggle("is-on", i === index));
       words.forEach((el, i) => {
         el.classList.toggle("is-on", i === index);
-        el.classList.toggle("is-out", i === prev);
+        el.classList.toggle("is-out", i === from);
       });
       tabs.forEach((el, i) => {
         const on = i === index;
@@ -304,24 +677,22 @@ const pad = (n: number) => String(n).padStart(2, "0");
         el.tabIndex = on ? 0 : -1;
       });
       replay(tabs[index]?.querySelector<HTMLElement>(".reel__clock i"));
-
-      /* After the first scene, pleats fall the moment they are asked to. */
-      hero.style.setProperty("--pd", "0s");
-      hero.style.setProperty("--accent", scene.accent);
       if (alt) alt.textContent = scene.alt;
-      if (link) link.href = `/occasion/${scene.slug}`;
-      if (linkLabel) linkLabel.textContent = `Shop ${scene.name.toLowerCase()}`;
 
       window.clearTimeout(swap);
-      name?.classList.add("is-out");
-      tradition?.classList.add("is-out");
+      textEls.forEach((el) => el.classList.add("is-out"));
       swap = window.setTimeout(() => {
-        if (name) name.textContent = scene.name;
-        if (tradition) tradition.textContent = scene.tradition;
-        name?.classList.remove("is-out");
-        tradition?.classList.remove("is-out");
-      }, 280);
+        if (text.place) text.place.textContent = scene.place;
+        if (text.weave) text.weave.textContent = scene.weave;
+        if (text.weavers) text.weavers.textContent = scene.weavers;
+        if (text.worn) text.worn.textContent = scene.worn;
+        if (text.credit) text.credit.textContent = scene.credit;
+        textEls.forEach((el) => el.classList.remove("is-out"));
+      }, 300);
 
+      playLive();
+      window.setTimeout(playLive, WIPE + 50);
+      kick();
       start();
     };
 
@@ -338,8 +709,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
     });
 
     /* Hold still while someone is reading. */
-    const copy = hero.querySelector<HTMLElement>(".copy");
-    [copy, hero.querySelector<HTMLElement>(".reel")].forEach((el) => {
+    [hero.querySelector<HTMLElement>(".copy"), hero.querySelector<HTMLElement>(".reel")].forEach((el) => {
       el?.addEventListener("pointerenter", () => {
         paused = true;
         hero.classList.add("is-paused");
@@ -353,37 +723,32 @@ const pad = (n: number) => String(n).padStart(2, "0");
       });
     });
 
-    document.addEventListener("visibilitychange", () => (document.hidden ? stop() : start()));
-    reduce.addEventListener("change", start);
+    /* Nothing runs while the hero is off screen. */
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      playLive();
+      if (visible) {
+        kick();
+        start();
+      } else stop();
+    }).observe(hero);
 
-    /* Hold the first scene until the drape has cleared. */
+    document.addEventListener("visibilitychange", () => (document.hidden ? stop() : start()));
+    reduce.addEventListener("change", () => {
+      playLive();
+      start();
+    });
+
+    /* Hold the first scene, grey, until the drape has cleared. */
     const intro = document.documentElement.getAttribute("data-hero-intro") === "seen" ? 0 : 1400;
+    changedAt = performance.now() + intro;
+    kick();
     window.setTimeout(() => {
+      changedAt = performance.now();
+      playLive();
       replay(tabs[0]?.querySelector<HTMLElement>(".reel__clock i"));
       start();
     }, intro);
-  })();
-
-  /* The photograph drifts a little against the cursor. */
-  (() => {
-    const hero = document.querySelector<HTMLElement>("[data-hero]");
-    if (!hero || reduce.matches || !window.matchMedia("(pointer: fine)").matches) return;
-    let frame = 0;
-    hero.addEventListener("pointermove", (e) => {
-      const r = hero.getBoundingClientRect();
-      const x = ((e.clientX - r.left) / r.width) * 2 - 1;
-      const y = ((e.clientY - r.top) / r.height) * 2 - 1;
-      if (frame) return;
-      frame = requestAnimationFrame(() => {
-        frame = 0;
-        hero.style.setProperty("--mx", x.toFixed(3));
-        hero.style.setProperty("--my", y.toFixed(3));
-      });
-    });
-    hero.addEventListener("pointerleave", () => {
-      hero.style.setProperty("--mx", "0");
-      hero.style.setProperty("--my", "0");
-    });
   })();
 </script>
 
@@ -422,15 +787,12 @@ const pad = (n: number) => String(n).padStart(2, "0");
     animation: drawOff 0.85s cubic-bezier(0.77, 0, 0.18, 1) 0.9s forwards;
   }
 
-  /* The cloth is pulled away to the right, the way a saree is drawn off a
-     shop counter to show its length. */
   @keyframes drawOff {
     to {
       clip-path: inset(0 0 0 100%);
     }
   }
 
-  /* A bright zari selvedge riding the edge of the cloth as it goes. */
   .drape__edge {
     position: absolute;
     top: 0;
@@ -481,8 +843,6 @@ const pad = (n: number) => String(n).padStart(2, "0");
     text-align: center;
   }
 
-  /* The house mark, set into the cloth. The artwork is transparent, so it is
-     shown whole — nothing masked, nothing cropped. */
   .drape__logo {
     width: min(26rem, 70vw);
     height: auto;
@@ -538,22 +898,17 @@ const pad = (n: number) => String(n).padStart(2, "0");
   }
 
   /* ================================================================= *
-   * the hero: one photograph, edge to edge
+   * the hero
    * ================================================================= */
   .hero {
-    /* Entrance offset: waits for the drape, or not at all. */
     --t0: 1.35s;
-    /* Delay before the first pleats fall; the script zeroes it after. */
-    --pd: var(--t0);
-    --accent: #651d35;
-    --mx: 0;
-    --my: 0;
+    --hold: 8000ms;
     position: relative;
     display: grid;
     grid-template-rows: 1fr auto auto;
     min-height: calc(100svh - 2.4rem - 5.2rem);
-    background: #1c0f15;
-    color: #fbf4e6;
+    background: #111;
+    color: #f6f1e8;
     overflow: hidden;
     isolation: isolate;
   }
@@ -562,7 +917,6 @@ const pad = (n: number) => String(n).padStart(2, "0");
     --t0: 0s;
   }
 
-  /* ================= entrance ================= */
   .rise {
     opacity: 0;
     translate: 0 18px;
@@ -586,149 +940,59 @@ const pad = (n: number) => String(n).padStart(2, "0");
     z-index: -1;
   }
 
-  .layer {
-    position: absolute;
-    inset: -2%;
-    display: flex;
-    visibility: hidden;
-    transform: translate(calc(var(--mx) * -12px), calc(var(--my) * -8px));
-    transition: transform 1.2s var(--ease-out-soft);
-  }
-
-  .layer.is-prev {
-    visibility: visible;
-    z-index: 1;
-  }
-
-  .layer.is-on {
-    visibility: visible;
-    z-index: 2;
-  }
-
-  /* A pleat is one sixth of the screen showing its own sixth of the
-     photograph: the image inside is as wide as the whole screen and shifted
-     left by the pleat's position, so the six line up into one picture. */
-  .pleat {
-    position: relative;
-    flex: 1 1 0;
-    overflow: hidden;
-  }
-
-  .pleat img {
-    position: absolute;
-    top: 0;
-    left: calc(var(--p) * -100%);
-    width: calc(100% * 6);
-    height: 100%;
-    max-width: none;
-    object-fit: cover;
-    object-position: 50% 22%;
-  }
-
-  /* The live photograph's pleats fall into place, alternately from above
-     and from below, one after another. */
-  .layer.is-on .pleat {
-    animation: pleatDown 1s cubic-bezier(0.77, 0, 0.18, 1) both;
-    animation-delay: calc(var(--pd) + var(--p) * 75ms);
-  }
-
-  .layer.is-on .pleat:nth-child(even) {
-    animation-name: pleatUp;
-  }
-
-  @keyframes pleatDown {
-    from {
-      clip-path: inset(0 0 100% 0);
-    }
-    to {
-      clip-path: inset(0 0 0 0);
-    }
-  }
-
-  @keyframes pleatUp {
-    from {
-      clip-path: inset(100% 0 0 0);
-    }
-    to {
-      clip-path: inset(0 0 0 0);
-    }
-  }
-
-  /* While it falls each pleat shows its fold — a shadow on one side, a
-     highlight on the other — then the cloth settles flat. */
-  .pleat::after {
-    content: "";
+  /* Without WebGL: the media itself, in black and white. */
+  .media {
     position: absolute;
     inset: 0;
-    background: linear-gradient(
-      90deg,
-      rgba(0, 0, 0, 0.42) 0%,
-      transparent 22%,
-      rgba(255, 240, 210, 0.16) 70%,
-      rgba(0, 0, 0, 0.18) 100%
-    );
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: var(--fx, 50%) var(--fy, 50%);
+    filter: grayscale(1) contrast(1.12);
     opacity: 0;
-    pointer-events: none;
+    transition: opacity 1.2s var(--ease);
   }
 
-  .layer.is-on .pleat::after {
-    animation: fold 1.8s var(--ease) both;
-    animation-delay: calc(var(--pd) + var(--p) * 75ms);
+  .media.is-on {
+    opacity: 1;
   }
 
-  @keyframes fold {
-    0%,
-    45% {
-      opacity: 1;
-    }
-    100% {
-      opacity: 0;
-    }
+  /* With WebGL the media are only texture sources; the canvas is the picture.
+     They stay rendered (not display:none) so films keep decoding frames. */
+  .has-gl .media {
+    opacity: 0 !important;
+    transition: none;
   }
 
-  /* A slow push on the live photograph. */
-  .layer.is-on .pleat img {
-    animation: ken 10s var(--ease) both;
-    animation-delay: var(--pd);
+  .screen__gl {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: none;
   }
 
-  @keyframes ken {
-    from {
-      scale: 1.08;
-      translate: 0 -2%;
-    }
-    to {
-      scale: 1;
-      translate: 0 0;
-    }
+  .has-gl .screen__gl {
+    display: block;
   }
 
-  /* Wine silk washed over the left for the words, and over the foot for the
-     occasion bar; the occasion's own colour tints it. */
+  /* A near-black wash over the left for the words and the foot for the
+     scene bar — neutral, so the only colour on screen is the silk. */
   .screen__shade {
     position: absolute;
     inset: 0;
-    z-index: 3;
     background:
-      linear-gradient(to top, rgba(20, 6, 10, 0.92) 0%, rgba(20, 6, 10, 0.4) 22%, transparent 42%),
-      linear-gradient(
-        90deg,
-        rgba(28, 8, 14, 0.94) 0%,
-        color-mix(in oklab, var(--accent) 55%, rgba(28, 8, 14, 0.85)) 34%,
-        rgba(28, 8, 14, 0.25) 60%,
-        transparent 78%
-      );
-    transition: background 1.2s var(--ease);
+      linear-gradient(to top, rgba(8, 8, 8, 0.92) 0%, rgba(8, 8, 8, 0.45) 22%, transparent 42%),
+      linear-gradient(90deg, rgba(8, 8, 8, 0.9) 0%, rgba(8, 8, 8, 0.72) 30%, rgba(8, 8, 8, 0.2) 58%, transparent 74%);
   }
 
   .screen__grain {
     position: absolute;
     inset: 0;
-    z-index: 4;
     background-image:
-      repeating-linear-gradient(45deg, rgba(217, 184, 114, 0.06) 0 1px, transparent 1px 38px),
-      repeating-linear-gradient(-45deg, rgba(217, 184, 114, 0.06) 0 1px, transparent 1px 38px);
-    mask-image: linear-gradient(90deg, #000 0%, transparent 55%);
+      repeating-linear-gradient(45deg, rgba(217, 184, 114, 0.05) 0 1px, transparent 1px 38px),
+      repeating-linear-gradient(-45deg, rgba(217, 184, 114, 0.05) 0 1px, transparent 1px 38px);
+    mask-image: linear-gradient(90deg, #000 0%, transparent 50%);
     pointer-events: none;
   }
 
@@ -745,7 +1009,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
   }
 
   .copy {
-    max-width: 46rem;
+    max-width: 44rem;
   }
 
   .copy__eyebrow {
@@ -779,12 +1043,10 @@ const pad = (n: number) => String(n).padStart(2, "0");
   }
 
   .copy__title {
-    /* Sized by width and by height, so the claim stays on three lines and
-       the occasion bar stays on the screen. */
-    font-size: min(clamp(2.4rem, 1rem + 3.4vw, 5rem), 7.4vh);
+    font-size: min(clamp(2.4rem, 1rem + 3.4vw, 5rem), 7.2vh);
     line-height: 1;
     letter-spacing: -0.015em;
-    text-shadow: 0 4px 40px rgba(0, 0, 0, 0.45);
+    text-shadow: 0 4px 40px rgba(0, 0, 0, 0.5);
   }
 
   .line {
@@ -825,7 +1087,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
     translate: 0 0.5em;
     rotate: x 80deg;
     animation:
-      charIn 0.8s var(--ease-out-soft) calc(var(--t0) + 0.35s + var(--c) * 45ms) forwards,
+      charIn 0.8s var(--ease-out-soft) calc(var(--t0) + 0.45s + var(--c) * 45ms) forwards,
       shimmer 5s var(--ease) calc(var(--t0) + 1.6s + var(--c) * 70ms) infinite;
   }
 
@@ -847,11 +1109,11 @@ const pad = (n: number) => String(n).padStart(2, "0");
     }
   }
 
-  /* ---- the live occasion -------------------------------------------------- */
+  /* ---- the live scene ------------------------------------------------------ */
   .now {
     margin-top: clamp(1.1rem, 3vh, 1.9rem);
     padding-left: 1rem;
-    border-left: 2px solid #d9b872;
+    border-left: 2px solid #c0392b;
   }
 
   .now__label {
@@ -863,7 +1125,11 @@ const pad = (n: number) => String(n).padStart(2, "0");
     font-weight: 600;
     letter-spacing: 0.2em;
     text-transform: uppercase;
-    color: rgba(251, 244, 230, 0.7);
+    color: rgba(246, 241, 232, 0.72);
+  }
+
+  .now__sep {
+    color: #d9b872;
   }
 
   .now__name {
@@ -874,27 +1140,49 @@ const pad = (n: number) => String(n).padStart(2, "0");
     letter-spacing: 0;
     text-transform: none;
     color: #f3dfae;
-    transition:
-      opacity 0.28s var(--ease),
-      translate 0.5s var(--ease-out-soft),
-      filter 0.28s var(--ease);
   }
 
-  .now__tradition {
-    max-width: 52ch;
-    min-height: calc(3 * 1.65em);
+  .now__weavers {
+    max-width: 54ch;
+    min-height: calc(3 * 1.6em);
     margin-top: 0.5rem;
-    font-size: 0.9rem;
-    font-weight: 300;
-    line-height: 1.65;
-    color: rgba(251, 244, 230, 0.86);
+    font-size: 0.92rem;
+    font-weight: 400;
+    line-height: 1.6;
+    color: rgba(246, 241, 232, 0.92);
+  }
+
+  .now__worn {
+    max-width: 54ch;
+    margin-top: 0.45rem;
+    font-family: "Playfair Display", Georgia, serif;
+    font-style: italic;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: #e9cf95;
+  }
+
+  .now__credit {
+    min-height: 1.2em;
+    margin-top: 0.55rem;
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(246, 241, 232, 0.45);
+  }
+
+  [data-place],
+  .now__name,
+  .now__weavers,
+  .now__worn,
+  .now__credit {
     transition:
       opacity 0.3s var(--ease),
-      translate 0.5s var(--ease-out-soft);
+      translate 0.5s var(--ease-out-soft),
+      filter 0.3s var(--ease);
   }
 
-  .now__name.is-out,
-  .now__tradition.is-out {
+  .is-out {
     opacity: 0;
     translate: 0 8px;
   }
@@ -952,16 +1240,16 @@ const pad = (n: number) => String(n).padStart(2, "0");
   }
 
   .copy__alt {
-    --btn-bg: rgba(28, 8, 14, 0.35);
-    --btn-fg: #fbf4e6;
-    border: 1px solid rgba(251, 244, 230, 0.6);
+    --btn-bg: rgba(8, 8, 8, 0.35);
+    --btn-fg: #f6f1e8;
+    border: 1px solid rgba(246, 241, 232, 0.6);
     backdrop-filter: blur(6px);
   }
 
   .copy__alt:hover {
-    --btn-bg: #fbf4e6;
-    --btn-fg: #2b0a13;
-    border-color: #fbf4e6;
+    --btn-bg: #f6f1e8;
+    --btn-fg: #1a1a1a;
+    border-color: #f6f1e8;
   }
 
   /* ---- the Hindi word ------------------------------------------------------ */
@@ -970,8 +1258,6 @@ const pad = (n: number) => String(n).padStart(2, "0");
     align-self: stretch;
     place-items: center;
     pointer-events: none;
-    transform: translate(calc(var(--mx) * 14px), calc(var(--my) * 10px));
-    transition: transform 1.2s var(--ease-out-soft);
   }
 
   .deva__word {
@@ -982,7 +1268,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
     line-height: 1;
     white-space: nowrap;
     color: transparent;
-    -webkit-text-stroke: 1.5px rgba(243, 223, 174, 0.75);
+    -webkit-text-stroke: 1.5px rgba(243, 223, 174, 0.7);
     text-shadow: 0 0 40px rgba(0, 0, 0, 0.35);
     opacity: 0;
     translate: 0 18%;
@@ -994,7 +1280,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
   .deva__word.is-on {
     opacity: 1;
     translate: 0 0;
-    transition-delay: 0.35s;
+    transition-delay: 0.5s;
   }
 
   .deva__word.is-out {
@@ -1002,11 +1288,10 @@ const pad = (n: number) => String(n).padStart(2, "0");
   }
 
   /* ================================================================= *
-   * the occasions
+   * the scenes
    * ================================================================= */
   .reel {
     max-width: 1640px;
-    /* Keep the arrows clear of the floating WhatsApp button. */
     padding-right: calc(var(--gutter) + 4.6rem);
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
@@ -1023,40 +1308,40 @@ const pad = (n: number) => String(n).padStart(2, "0");
 
   .reel__tab {
     display: grid;
-    gap: 0.35rem;
+    gap: 0.25rem;
     padding: 0 0 0.2rem;
     border: 0;
     background: none;
     text-align: left;
-    color: rgba(251, 244, 230, 0.6);
+    color: rgba(246, 241, 232, 0.6);
     cursor: pointer;
     transition: color 0.3s var(--ease);
   }
 
   .reel__tab:hover,
   .reel__tab[aria-selected="true"] {
-    color: #fbf4e6;
+    color: #f6f1e8;
   }
 
-  /* Each occasion's clock: a hairline that fills while it is live. */
   .reel__clock {
     display: block;
     height: 2px;
     margin-bottom: 0.45rem;
-    background: rgba(251, 244, 230, 0.22);
+    background: rgba(246, 241, 232, 0.22);
     overflow: hidden;
   }
 
+  /* The clock fills in the silk's red: the one colour on the screen. */
   .reel__clock i {
     display: block;
     height: 100%;
-    background: linear-gradient(90deg, #b58a43, #f3dfae);
+    background: linear-gradient(90deg, #8e1b22, #e0413a);
     transform-origin: left;
     scale: 0 1;
   }
 
   .reel__tab[aria-selected="true"] .reel__clock i {
-    animation: fill 7s linear forwards;
+    animation: fill var(--hold) linear forwards;
   }
 
   .hero.is-paused .reel__tab[aria-selected="true"] .reel__clock i {
@@ -1081,6 +1366,13 @@ const pad = (n: number) => String(n).padStart(2, "0");
     line-height: 1.2;
   }
 
+  .reel__place {
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(246, 241, 232, 0.5);
+  }
+
   .reel__nav {
     display: flex;
     gap: 0.4rem;
@@ -1093,7 +1385,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
     height: 2.7rem;
     border: 1px solid rgba(217, 184, 114, 0.55);
     border-radius: 50%;
-    background: rgba(28, 8, 14, 0.4);
+    background: rgba(8, 8, 8, 0.4);
     backdrop-filter: blur(6px);
     color: #f3dfae;
     cursor: pointer;
@@ -1109,7 +1401,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
 
   .reel__arrow:hover {
     background: #d9b872;
-    color: #2b0a13;
+    color: #1a1a1a;
   }
 
   /* ================================================================= *
@@ -1174,10 +1466,8 @@ const pad = (n: number) => String(n).padStart(2, "0");
   /* ================================================================= *
    * responsive
    * ================================================================= */
-  /* Short screens: the occasion's name stays, its paragraph goes, so the
-     occasion bar and the ticker still land on the first screen. */
-  @media (min-width: 761px) and (max-height: 760px) {
-    .now__tradition {
+  @media (min-width: 761px) and (max-height: 800px) {
+    .now__worn {
       display: none;
     }
     .hero__grid {
@@ -1185,9 +1475,15 @@ const pad = (n: number) => String(n).padStart(2, "0");
     }
   }
 
+  @media (min-width: 761px) and (max-height: 680px) {
+    .now__weavers {
+      display: none;
+    }
+  }
+
   @media (max-width: 900px) {
     .reel__list {
-      grid-template-columns: repeat(5, minmax(7rem, 1fr));
+      grid-template-columns: repeat(5, minmax(8rem, 1fr));
       overflow-x: auto;
       scrollbar-width: none;
     }
@@ -1206,16 +1502,14 @@ const pad = (n: number) => String(n).padStart(2, "0");
     .hero {
       min-height: calc(100svh - 2.4rem - 4.2rem);
     }
-    /* On a phone the words sit at the foot over a deeper wash. */
     .screen__shade {
-      background:
-        linear-gradient(
-          to top,
-          rgba(20, 6, 10, 0.96) 0%,
-          color-mix(in oklab, var(--accent) 45%, rgba(20, 6, 10, 0.85)) 45%,
-          rgba(20, 6, 10, 0.2) 75%,
-          transparent 100%
-        );
+      background: linear-gradient(
+        to top,
+        rgba(8, 8, 8, 0.96) 0%,
+        rgba(8, 8, 8, 0.82) 45%,
+        rgba(8, 8, 8, 0.55) 75%,
+        rgba(8, 8, 8, 0.4) 100%
+      );
     }
     .hero__grid {
       grid-template-columns: minmax(0, 1fr) auto;
@@ -1229,12 +1523,15 @@ const pad = (n: number) => String(n).padStart(2, "0");
       font-size: 3.4rem;
     }
     .copy__title {
-      font-size: clamp(2.2rem, 1rem + 6vw, 3rem);
+      font-size: clamp(2.1rem, 1rem + 6vw, 2.9rem);
     }
-    /* A phone shows the face first; keep the words short beneath it. */
-    .now__tradition,
+    .now__worn,
     .copy__alt {
       display: none;
+    }
+    .now__weavers {
+      min-height: 0;
+      font-size: 0.85rem;
     }
     .copy__eyebrow {
       font-size: 0.6rem;
@@ -1252,9 +1549,6 @@ const pad = (n: number) => String(n).padStart(2, "0");
     .copy__dot,
     .copy__cta::after,
     .values__track,
-    .layer.is-on .pleat,
-    .layer.is-on .pleat::after,
-    .layer.is-on .pleat img,
     .reel__tab[aria-selected="true"] .reel__clock i {
       animation: none !important;
     }
@@ -1279,13 +1573,13 @@ const pad = (n: number) => String(n).padStart(2, "0");
       background: none;
       -webkit-text-fill-color: #d9b872;
     }
-    .layer,
-    .deva {
-      transform: none;
-    }
+    .media,
     .deva__word,
+    [data-place],
     .now__name,
-    .now__tradition {
+    .now__weavers,
+    .now__worn,
+    .now__credit {
       transition: none;
     }
   }

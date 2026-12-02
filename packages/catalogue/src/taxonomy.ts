@@ -37,6 +37,8 @@ export interface OccasionMeta {
   imageAlt: string;
   /** What the occasion's colour says, shown as a swatch with its meaning. */
   colourCode: { swatch: string; colour: string; meaning: string };
+  /** A short real film of the occasion (Pexels Licence). */
+  film: { video: string; poster: string; caption: string; credit: string };
 }
 
 export const OCCASIONS: OccasionMeta[] = [
@@ -49,6 +51,12 @@ export const OCCASIONS: OccasionMeta[] = [
     accent: BRAND.wineBurgundy,
     image: "/img/culture/bride-royal.jpg",
     imageAlt: "A royal bride adorned in auspicious vermilion and pure gold zari Banarasi Katan silk",
+    film: {
+      video: "/media/occasions/wedding-bridal.mp4",
+      poster: "/img/occasions/wedding-bridal.jpg",
+      caption: "A Bengali bride in red silk, Kolkata",
+      credit: "Monojit Dutta / Pexels",
+    },
     colourCode: { swatch: "#A52C50", colour: "Red & maroon", meaning: "Saubhagya — a long married life" },
   },
   {
@@ -60,6 +68,12 @@ export const OCCASIONS: OccasionMeta[] = [
     accent: BRAND.antiqueGold,
     image: "/img/culture/diwali-diyas.jpg",
     imageAlt: "A woman in a red and green silk saree with a gold zari border, dressed for a festival",
+    film: {
+      video: "/media/occasions/festive.mp4",
+      poster: "/img/occasions/festive.jpg",
+      caption: "Diwali: the lamps are lit in new silk",
+      credit: "Yan Krukau / Pexels",
+    },
     colourCode: { swatch: "#B58A43", colour: "Antique gold", meaning: "Lakshmi's colour — light and plenty" },
   },
   {
@@ -71,6 +85,12 @@ export const OCCASIONS: OccasionMeta[] = [
     accent: BRAND.royalPlum,
     image: "/img/culture/tradition-festival.jpg",
     imageAlt: "Women adorned in elegant festive silk sarees celebrating Indian cultural heritage",
+    film: {
+      video: "/media/occasions/party-celebration.mp4",
+      poster: "/img/occasions/party-celebration.jpg",
+      caption: "Women in saris dancing at a celebration",
+      credit: "Bharat Kachave / Pexels",
+    },
     colourCode: { swatch: "#6B3A64", colour: "Plum organza", meaning: "Shine, without the weight" },
   },
   {
@@ -82,6 +102,12 @@ export const OCCASIONS: OccasionMeta[] = [
     accent: BRAND.emeraldGreen,
     image: "/img/culture/pooja-lamps.jpg",
     imageAlt: "Sacred brass oil lamps lit with flower petals for a traditional pooja ritual",
+    film: {
+      video: "/media/occasions/traditional-functions.mp4",
+      poster: "/img/occasions/traditional-functions.jpg",
+      caption: "A prayer plate carried between two sisters",
+      credit: "RDNE Stock project / Pexels",
+    },
     colourCode: { swatch: "#E8DAC4", colour: "Ivory & gold", meaning: "Shuddh — pure enough for pooja" },
   },
   {
@@ -93,6 +119,12 @@ export const OCCASIONS: OccasionMeta[] = [
     accent: BRAND.royalMaroon,
     image: "/img/culture/loom-detail.jpg",
     imageAlt: "Master loom brocade detail with golden zari and authentic weaver card",
+    film: {
+      video: "/media/occasions/gifting.mp4",
+      poster: "/img/occasions/gifting.jpg",
+      caption: "A saree given, and received with both hands",
+      credit: "Yan Krukau / Pexels",
+    },
     colourCode: { swatch: "#C2466F", colour: "Rani pink", meaning: "A blessing you can hold" },
   },
 ];

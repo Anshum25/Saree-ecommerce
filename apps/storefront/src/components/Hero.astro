@@ -47,6 +47,39 @@ type Scene = {
 
 const scenes: Scene[] = [
   {
+    key: "warp",
+    kind: "video",
+    src: "/media/weavers/warp-laying.mp4",
+    poster: "/img/weavers/warp-laying.jpg",
+    hues: [0.95, 0.985],
+    focus: [0.5, 0.45],
+    place: "Before the first pass",
+    weave: "Laying the warp",
+    deva: "ताना",
+    weavers:
+      "Thousands of silk threads are stretched and counted by hand, one length at a time, before the loom moves at all. Days of work nobody sees in the finished saree.",
+    worn: "That is what you keep when you keep a saree: someone's month, folded into six yards.",
+    alt: "Women walking the length of a long table, laying and checking thousands of white warp threads by hand, a lantern at the end.",
+    credit: "Film: Mahidul Islam Nakib / Pexels",
+  },
+  {
+    key: "kerala",
+    kind: "video",
+    src: "/media/weavers/kerala-loom.mp4",
+    poster: "/img/weavers/kerala-loom.jpg",
+    hues: [0.12],
+    sat: 0.6,
+    focus: [0.5, 0.6],
+    place: "Kerala",
+    weave: "The handloom",
+    deva: "करघा",
+    weavers:
+      "A weaver at a wooden pit loom, the warp dressed in gold. Every pass of the shuttle is his foot, his hand and his eye, thousands of times a day.",
+    worn: "In Kerala the cream-and-gold kasavu is worn for Onam and Vishu, and by many brides at temple weddings.",
+    alt: "A weaver seated behind a wooden handloom strung with golden warp threads, in a bright workshop.",
+    credit: "Film: jey zen / Pexels",
+  },
+  {
     key: "zari",
     kind: "video",
     src: "/media/weavers/brocade-loom.mp4",
@@ -62,6 +95,22 @@ const scenes: Scene[] = [
     worn: "It is why a Banarasi catches the lamplight at a wedding, and why it is handed down rather than given away.",
     alt: "A weaver bent over a silk brocade on the loom, rows of small gold zari motifs woven in, a spool of gold thread above.",
     credit: "Film: Mahmudul Hasan / Pexels",
+  },
+  {
+    key: "jacquard",
+    kind: "video",
+    src: "/media/weavers/jacquard-loom.mp4",
+    poster: "/img/weavers/jacquard-loom.jpg",
+    hues: [0.07, 0.72],
+    focus: [0.5, 1],
+    place: "Tamil Nadu",
+    weave: "The jacquard",
+    deva: "रेशम",
+    weavers:
+      "Above the loom, a chain of punched cards holds the pattern; below it, the weaver's feet and hands make it real, row by row of silk.",
+    worn: "In the South a silk saree in temple colours is worn for weddings, for Pongal and for temple festivals.",
+    alt: "A jacquard handloom weaving a bright orange silk saree with a violet border; the pattern cards rise above the loom.",
+    credit: "Film: Dr.Vivasayam / Pexels",
   },
   {
     key: "banarasi",
@@ -95,36 +144,6 @@ const scenes: Scene[] = [
     alt: "A woman seated at a handloom by a window, weaving a length of pink and red silk.",
     credit: "Film: Mike Sangma / Pexels",
   },
-  {
-    key: "assam-home",
-    kind: "image",
-    src: "/img/weavers/assam-family-loom.jpg",
-    hues: [0.985],
-    focus: [0.55, 0.85],
-    place: "Rural Assam",
-    weave: "The loom at home",
-    deva: "करघा",
-    weavers:
-      "In Assam a loom stands beneath almost every house, and the weaving is mostly done by women, between the harvest and the housework, with the children close by.",
-    worn: "What comes off it is worn at Bihu and at weddings, and woven for the women of the family first.",
-    alt: "Two women at a bamboo handloom under a house in rural Assam, a long red cloth on the loom, a small child watching.",
-    credit: "Photo: Rohit Dey / Unsplash",
-  },
-  {
-    key: "assam-village",
-    kind: "image",
-    src: "/img/weavers/assam-weaving-village.jpg",
-    hues: [0.985, 0.37],
-    focus: [0.45, 0.55],
-    place: "A weaving village, Assam",
-    weave: "The craft, shared",
-    deva: "गाँव",
-    weavers:
-      "Nobody weaves alone. Neighbours wind the bobbins, daughters learn at the next loom, and the skill passes down the lane, not through a school.",
-    worn: "This is who a handwoven saree really belongs to. They come first in the cloth, so they come first on this page.",
-    alt: "A group of women and a child talking in a village lane beside a raised bamboo loom house in Assam.",
-    credit: "Photo: Rohit Dey / Unsplash",
-  },
 ];
 
 /* The ticker: what the cloth carries, and who carries it. */
@@ -133,7 +152,7 @@ const values = [
   { deva: "हस्तकला", en: "Two weavers, three weeks, one saree" },
   { deva: "अखण्ड", en: "Unstitched, and therefore whole" },
   { deva: "विरासत", en: "Inherited, never replaced" },
-  { deva: "करघा", en: "A loom under every house in Assam" },
+  { deva: "ताना", en: "Thousands of threads, counted by hand" },
   { deva: "गंगा", en: "Woven on the banks of the Ganga" },
   { deva: "सौभाग्य", en: "Red for a long married life" },
 ];
@@ -273,7 +292,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
 
   <!-- ================= the scenes ================= -->
   <div class="shell reel rise" style="--d:720ms">
-    <div class="reel__list" role="tablist" aria-label="Choose a loom" data-tabs>
+    <div class="reel__list" style={`--n:${scenes.length}`} role="tablist" aria-label="Choose a loom" data-tabs>
       {
         scenes.map((s, i) => (
           <button
@@ -447,7 +466,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
     const textEls = Object.values(text).filter(Boolean) as HTMLElement[];
 
     const HOLD = 8000;
-    const HOLD_VIDEO = 11000;
+    const HOLD_VIDEO = 9000;
     const WIPE = 1400;
     const BLOOM_DELAY = 700;
     const BLOOM = 1600;
@@ -1302,7 +1321,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
 
   .reel__list {
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(var(--n, 5), minmax(0, 1fr));
     gap: clamp(0.6rem, 1.6vw, 1.4rem);
   }
 
@@ -1483,7 +1502,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
 
   @media (max-width: 900px) {
     .reel__list {
-      grid-template-columns: repeat(5, minmax(8rem, 1fr));
+      grid-template-columns: repeat(var(--n, 5), minmax(8rem, 1fr));
       overflow-x: auto;
       scrollbar-width: none;
     }

@@ -1,0 +1,451 @@
+---
+/**
+ * Six yards, many Indias.
+ *
+ * The same unstitched length is woven, worn and meant differently in every
+ * region. One card per state: the weave it is known for, the way it is
+ * draped there, and the days it is worn for. The cards drift past in an
+ * endless marquee that pauses while someone hovers or focuses a card; under
+ * prefers-reduced-motion it stays still and scrolls by hand instead.
+ *
+ * Films: Pexels Licence (credited on each card). Each plays only while on
+ * screen; the poster frame stands in until then and under reduced motion.
+ */
+
+type State = {
+  key: string;
+  state: string;
+  deva: string;
+  weave: string;
+  drape: string;
+  how: string;
+  worn: string;
+  image: string;
+  video: string;
+  alt: string;
+  credit: string;
+};
+
+const states: State[] = [
+  {
+    key: "uttar-pradesh",
+    state: "Uttar Pradesh",
+    deva: "उत्तर प्रदेश",
+    weave: "Banarasi silk",
+    drape: "Nivi, pallu over the head",
+    how: "Pleats tucked at the front and the heavy zari pallu drawn up over the head, the way a bride walks into her new home.",
+    worn: "Weddings, and the first Karwa Chauth",
+    image: "/img/states/uttar-pradesh.jpg",
+    video: "/media/states/uttar-pradesh.mp4",
+    alt: "A woman in a teal silk saree with a zari border on the steps of an old haveli.",
+    credit: "Anil Sharma / Pexels",
+  },
+  {
+    key: "west-bengal",
+    state: "West Bengal",
+    deva: "पश्चिम बंगाल",
+    weave: "Garad & tant, the laal paar",
+    drape: "Atpoure",
+    how: "Wide box pleats, the pallu brought over the left shoulder and back across the right, with a ring of keys tied to its end.",
+    worn: "Durga Puja, and sindoor khela on Bijoya Dashami",
+    image: "/img/states/west-bengal.jpg",
+    video: "/media/states/west-bengal.mp4",
+    alt: "A woman in a red-and-white saree dancing with a smoking dhunuchi at Durga Puja.",
+    credit: "Sunannya Das / Pexels",
+  },
+  {
+    key: "maharashtra",
+    state: "Maharashtra",
+    deva: "महाराष्ट्र",
+    weave: "Paithani",
+    drape: "Nauvari, nine yards",
+    how: "Nine yards tucked between the legs like a dhoti, the kashta, so a woman could ride, work and dance in it. Worn with a pearl nath.",
+    worn: "Weddings, Gudi Padwa and Ganeshotsav",
+    image: "/img/states/maharashtra.jpg",
+    video: "/media/states/maharashtra.mp4",
+    alt: "A Ganesh idol carried through crowds during Ganeshotsav in Mumbai.",
+    credit: "Vinay Mayekar / Pexels",
+  },
+  {
+    key: "tamil-nadu",
+    state: "Tamil Nadu",
+    deva: "तमिलनाडु",
+    weave: "Kanjeevaram silk",
+    drape: "Madisar, for the bride",
+    how: "Heavy silk with a contrasting border woven separately and interlocked by hand. Brahmin brides wear it as the nine-yard madisar.",
+    worn: "Weddings, Pongal and temple festivals",
+    image: "/img/states/tamil-nadu.jpg",
+    video: "/media/states/tamil-nadu.mp4",
+    alt: "A folded red silk saree crowned with jasmine, laid out for a South Indian wedding.",
+    credit: "RECALL FROM THE FUTURE / Pexels",
+  },
+  {
+    key: "kerala",
+    state: "Kerala",
+    deva: "केरल",
+    weave: "Kasavu",
+    drape: "Mundum neriyathum",
+    how: "Two pieces of cream handloom with a gold kasavu border: the mundu at the waist, the neriyathu tucked in and laid over the shoulder.",
+    worn: "Onam and Vishu, and temple weddings",
+    image: "/img/states/kerala.jpg",
+    video: "/media/states/kerala.mp4",
+    alt: "Two women in cream and gold kasavu sarees dancing down a leafy lane.",
+    credit: "Mayank Sharma / Pexels",
+  },
+  {
+    key: "assam",
+    state: "Assam",
+    deva: "असम",
+    weave: "Muga & pat silk",
+    drape: "Mekhela chador",
+    how: "A mekhela wrapped and pleated at the waist, the chador draped over it. Muga silk is golden by nature and grows richer with every wash.",
+    worn: "Bihu, weddings and the gift of a gamosa",
+    image: "/img/states/assam.jpg",
+    video: "/media/states/assam.mp4",
+    alt: "Women in mekhela chador performing a household ritual in Assam.",
+    credit: "Malabika Borah / Pexels",
+  },
+];
+---
+
+<section class="states section" aria-labelledby="states-title">
+  <div class="shell">
+    <div class="states__head">
+      <div>
+        <p class="eyebrow">One saree, many Indias</p>
+        <h2 class="states__title" id="states-title">
+          <span class="states__deva" lang="hi">छह गज़, अनेक भारत</span>
+          Six yards, worn six ways
+        </h2>
+      </div>
+      <div class="states__side">
+        <p class="states__note">
+          The same unstitched length means something different in every state: a different weave
+          on the loom, a different way of pleating it, a different day it is kept for.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="states__marquee">
+    <div class="states__track">
+      {
+        [0, 1].map((copy) => (
+          <ol class="states__rail" aria-label={copy === 0 ? "Sarees of six states" : undefined} aria-hidden={copy === 1 ? "true" : undefined}>
+          {
+            states.map((s, i) => (
+              <li class="state">
+                <figure class="state__media">
+                  <video
+                    src={s.video}
+                    poster={s.image}
+                    muted
+                    loop
+                    playsinline
+                    preload="none"
+                    aria-label={copy === 0 ? s.alt : undefined}
+                    aria-hidden={copy === 1 ? "true" : undefined}
+                    data-state-film
+                  />
+                  <figcaption class="state__tag">
+                    <span class="state__no">{String(i + 1).padStart(2, "0")}</span>
+                    <span class="state__name">{s.state}</span>
+                    <span class="state__name-deva" lang="hi">{s.deva}</span>
+                  </figcaption>
+                  <span class="state__credit">Film: {s.credit}</span>
+                </figure>
+
+                <div class="state__body">
+                  <p class="state__weave">{s.weave}</p>
+                  <p class="state__drape">
+                    <span>Drape</span>
+                    {s.drape}
+                  </p>
+                  <p class="state__how">{s.how}</p>
+                  <p class="state__worn">
+                    <span>Worn for</span>
+                    {s.worn}
+                  </p>
+                </div>
+              </li>
+            ))
+          }
+          </ol>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<script>
+  /* Films play only while their card is on screen, and not at all for
+     anyone who asks for less motion. */
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const io = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((e) => {
+        const v = e.target as HTMLVideoElement;
+        if (e.isIntersecting && !reduce.matches) {
+          v.preload = "auto";
+          v.play().catch(() => {});
+        } else v.pause();
+      });
+    },
+    { rootMargin: "0px 200px" },
+  );
+  document.querySelectorAll<HTMLVideoElement>("[data-state-film]").forEach((v) => io.observe(v));
+</script>
+
+<style>
+  .states {
+    overflow: hidden;
+  }
+
+  .states__head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 26rem);
+    align-items: end;
+    gap: 1.5rem 3rem;
+    margin-bottom: clamp(1.8rem, 3.5vw, 3rem);
+  }
+
+  .states__title {
+    margin-top: 0.5rem;
+    font-size: var(--step-3);
+    font-weight: 300;
+  }
+
+  .states__deva {
+    display: block;
+    margin-bottom: 0.2rem;
+    font-family: var(--font-deva);
+    font-size: 0.62em;
+    font-weight: 400;
+    color: var(--gold);
+  }
+
+  .states__side {
+    display: grid;
+    gap: 1rem;
+    justify-items: start;
+  }
+
+  .states__note {
+    font-size: 0.9rem;
+    font-weight: 300;
+    color: var(--ink-soft);
+  }
+
+  /* ---- the marquee ----------------------------------------------------- */
+  /* Two identical lists side by side; the track slides left by exactly one
+     list, then starts again, so the loop has no seam. */
+  .states__marquee {
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Soft fades at both edges, drawn over the cards. */
+  .states__marquee::before,
+  .states__marquee::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    z-index: 2;
+    width: clamp(1.5rem, 5vw, 5rem);
+    pointer-events: none;
+  }
+
+  .states__marquee::before {
+    left: 0;
+    background: linear-gradient(90deg, var(--bg), transparent);
+  }
+
+  .states__marquee::after {
+    right: 0;
+    background: linear-gradient(270deg, var(--bg), transparent);
+  }
+
+  .states__track {
+    display: flex;
+    width: max-content;
+    animation: statesDrift 55s linear infinite;
+    will-change: transform;
+  }
+
+  .states__marquee:hover .states__track,
+  .states__marquee:focus-within .states__track {
+    animation-play-state: paused;
+  }
+
+  @keyframes statesDrift {
+    to {
+      transform: translate3d(-50%, 0, 0);
+    }
+  }
+
+  .states__rail {
+    --gap: clamp(0.9rem, 1.6vw, 1.4rem);
+    display: flex;
+    gap: var(--gap);
+    padding-right: var(--gap);
+  }
+
+  .state {
+    flex: 0 0 clamp(16rem, 22vw, 20rem);
+  }
+
+  .state {
+    display: grid;
+    grid-template-rows: auto 1fr;
+  }
+
+  .state__media {
+    position: relative;
+    margin: 0;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    border-radius: var(--r-sm);
+    background: var(--bg-sunk);
+  }
+
+  .state__media video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: scale 1.2s var(--ease-out-soft);
+  }
+
+  .state:hover .state__media video {
+    scale: 1.05;
+  }
+
+  .state__media::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(20, 9, 14, 0.85) 0%, rgba(20, 9, 14, 0.25) 35%, transparent 55%);
+    pointer-events: none;
+  }
+
+  .state__tag {
+    position: absolute;
+    left: 1.1rem;
+    right: 1.1rem;
+    bottom: 1rem;
+    z-index: 1;
+    display: grid;
+    color: var(--on-dark);
+  }
+
+  .state__no {
+    font-family: var(--font-display);
+    font-size: 0.8rem;
+    color: var(--gold-light);
+  }
+
+  .state__name {
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    line-height: 1.1;
+  }
+
+  .state__name-deva {
+    font-family: var(--font-deva);
+    font-size: 0.95rem;
+    color: var(--gold-pale);
+  }
+
+  .state__credit {
+    position: absolute;
+    top: 0.6rem;
+    right: 0.7rem;
+    z-index: 1;
+    padding: 0.15rem 0.45rem;
+    border-radius: var(--r-pill);
+    background: rgba(20, 9, 14, 0.45);
+    font-size: 0.55rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(246, 239, 228, 0.8);
+  }
+
+  .state__body {
+    display: grid;
+    align-content: start;
+    gap: 0.45rem;
+    padding: 1rem 0.2rem 0;
+  }
+
+  .state__weave {
+    font-family: var(--font-heading);
+    font-style: italic;
+    font-size: var(--step-1);
+    color: var(--wine);
+  }
+
+  .state__drape,
+  .state__worn {
+    display: grid;
+    gap: 0.1rem;
+    font-size: 0.86rem;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .state__drape span,
+  .state__worn span {
+    font-size: 0.6rem;
+    font-weight: 600;
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .state__how {
+    font-size: 0.84rem;
+    font-weight: 300;
+    line-height: 1.6;
+    color: var(--ink-soft);
+  }
+
+  .state__worn {
+    margin-top: 0.2rem;
+    padding-top: 0.6rem;
+    border-top: 1px solid var(--line);
+  }
+
+  @media (max-width: 760px) {
+    .states__head {
+      grid-template-columns: 1fr;
+    }
+    .state {
+      flex-basis: 72vw;
+    }
+    .states__track {
+      animation-duration: 40s;
+    }
+  }
+
+  /* Still, and scrolled by hand, for anyone who asks for less motion. */
+  @media (prefers-reduced-motion: reduce) {
+    .state__media video {
+      transition: none;
+    }
+    .states__marquee {
+      overflow-x: auto;
+    }
+    .states__marquee::before,
+    .states__marquee::after {
+      display: none;
+    }
+    .states__track {
+      animation: none;
+      padding-inline: var(--gutter);
+    }
+    .states__rail[aria-hidden="true"] {
+      display: none;
+    }
+  }
+</style>

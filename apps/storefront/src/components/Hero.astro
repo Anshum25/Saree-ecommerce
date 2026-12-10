@@ -1,10 +1,11 @@
 ---
 /**
- * Hero — the hands.
+ * Hero — a saree's whole life.
  *
- * The first screen belongs to the people who make the saree, not to the
- * person who buys it. Six real films from India's handlooms, in full
- * colour, follow a saree from the warp to the loom.
+ * The first screen tells the saree's whole story, starting with the people who
+ * make it. Six real films, in full colour, follow a saree through
+ * its whole life: the weaver, the wedding, women together, the festival,
+ * the everyday prayer and the drape.
  *
  * The films are drawn through a small WebGL shader so that scenes can change
  * with a weft wipe — rows of the new film are carried across by a gold
@@ -41,117 +42,115 @@ type Scene = {
 
 const scenes: Scene[] = [
   {
-    key: "warp",
-    kind: "video",
-    src: "/media/weavers/warp-laying.mp4",
-    poster: "/img/weavers/warp-laying.jpg",
-    hues: [0.95, 0.985],
-    focus: [0.5, 0.45],
-    place: "Before the first pass",
-    weave: "Laying the warp",
-    deva: "ताना",
-    weavers:
-      "Thousands of silk threads are stretched and counted by hand, one length at a time, before the loom moves at all. Days of work nobody sees in the finished saree.",
-    worn: "That is what you keep when you keep a saree: someone's month, folded into six yards.",
-    alt: "Women walking the length of a long table, laying and checking thousands of white warp threads by hand, a lantern at the end.",
-    credit: "Film: Mahidul Islam Nakib / Pexels",
-  },
-  {
-    key: "kerala",
-    kind: "video",
-    src: "/media/weavers/kerala-loom.mp4",
-    poster: "/img/weavers/kerala-loom.jpg",
-    hues: [0.12],
-    sat: 0.6,
-    focus: [0.5, 0.6],
-    place: "Kerala",
-    weave: "The handloom",
-    deva: "करघा",
-    weavers:
-      "A weaver at a wooden pit loom, the warp dressed in gold. Every pass of the shuttle is his foot, his hand and his eye, thousands of times a day.",
-    worn: "In Kerala the cream-and-gold kasavu is worn for Onam and Vishu, and by many brides at temple weddings.",
-    alt: "A weaver seated behind a wooden handloom strung with golden warp threads, in a bright workshop.",
-    credit: "Film: jey zen / Pexels",
-  },
-  {
-    key: "zari",
+    key: "weaver",
     kind: "video",
     src: "/media/weavers/brocade-loom.mp4",
     poster: "/img/weavers/brocade-loom.jpg",
-    hues: [0.13],
-    sat: 0.72,
+    hues: [],
     focus: [0.5, 0.5],
-    place: "The brocade loom",
-    weave: "Gold, by hand",
-    deva: "ज़री",
+    place: "The loom",
+    weave: "Woven by hand",
+    deva: "कारीगर",
     weavers:
-      "Zari is laid into the silk one motif at a time. Every small butti on this loom is a pass of the weaver's hand, and a saree carries hundreds of them.",
-    worn: "It is why a Banarasi catches the lamplight at a wedding, and why it is handed down rather than given away.",
-    alt: "A weaver bent over a silk brocade on the loom, rows of small gold zari motifs woven in, a spool of gold thread above.",
+      "Before anyone wears it, someone weaves it: zari laid into silk one motif at a time, for weeks, by families who have done it for generations.",
+    worn: "Every saree we send names the loom it came from.",
+    alt: "A weaver bent over a silk brocade on the loom, rows of small gold zari motifs woven in.",
     credit: "Film: Mahmudul Hasan / Pexels",
   },
   {
-    key: "jacquard",
+    key: "wedding",
     kind: "video",
-    src: "/media/weavers/jacquard-loom.mp4",
-    poster: "/img/weavers/jacquard-loom.jpg",
-    hues: [0.07, 0.72],
-    focus: [0.5, 1],
-    place: "Tamil Nadu",
-    weave: "The jacquard",
-    deva: "रेशम",
+    src: "/media/hero/wedding.mp4",
+    poster: "/img/hero/wedding.jpg",
+    hues: [],
+    focus: [0.55, 0.5],
+    place: "The wedding",
+    weave: "Before the sacred fire",
+    deva: "विवाह",
     weavers:
-      "Above the loom, a chain of punched cards holds the pattern; below it, the weaver's feet and hands make it real, row by row of silk.",
-    worn: "In the South a silk saree in temple colours is worn for weddings, for Pongal and for temple festivals.",
-    alt: "A jacquard handloom weaving a bright orange silk saree with a violet border; the pattern cards rise above the loom.",
-    credit: "Film: Dr.Vivasayam / Pexels",
+      "Hands in red bangles and mehendi, held up to the sacred fire. A bride's saree is the first of her adornments, chosen months before the day.",
+    worn: "Red and gold, for a long and fortunate married life.",
+    alt: "A bride's hennaed hands in red bangles, raised before the sacred fire at a wedding.",
+    credit: "Film: viresh studio / Pexels",
   },
   {
-    key: "banarasi",
+    key: "women",
     kind: "video",
-    src: "/media/weavers/banarasi-loom.mp4",
-    poster: "/img/weavers/banarasi-loom.jpg",
-    hues: [0.985],
-    focus: [0.55, 0.6],
-    place: "The Banarasi tradition",
-    weave: "Family work",
-    deva: "बनारसी",
+    src: "/media/hero/women.mp4",
+    poster: "/img/hero/women.jpg",
+    hues: [],
+    focus: [0.4, 0.55],
+    place: "Assam",
+    weave: "Women, together",
+    deva: "सखियाँ",
     weavers:
-      "One weaver throws the shuttle, another lifts the pattern threads, the children learn by watching. In Varanasi this craft is carried largely by Ansari families, generation after generation.",
-    worn: "In Uttar Pradesh it is the first of a bride's adornments, and the saree a mother keeps for her daughter.",
-    alt: "A weaver's hands passing red silk through a jacquard handloom; the punch cards that hold the pattern hang behind.",
-    credit: "Film: Kowsar Ahmed / Pexels",
+      "A procession of women in matching red-and-white sarees: the same six yards, worn as one by a whole village.",
+    worn: "A saree is rarely worn alone. It is worn among mothers, sisters and friends.",
+    alt: "A long procession of women in matching red-and-white sarees walking down a road in Assam.",
+    credit: "Film: Malabika Borah / Pexels",
   },
   {
-    key: "her-hands",
+    key: "festival",
     kind: "video",
-    src: "/media/weavers/woman-weaving.mp4",
-    poster: "/img/weavers/woman-weaving.jpg",
-    hues: [0.95, 0.985],
-    focus: [0.6, 0.5],
-    place: "Women at the loom",
-    weave: "Her hands",
-    deva: "हाथ",
+    src: "/media/hero/festival.mp4",
+    poster: "/img/hero/festival.jpg",
+    hues: [],
+    focus: [0.55, 0.45],
+    place: "West Bengal",
+    weave: "Durga Puja",
+    deva: "उत्सव",
     weavers:
-      "Women dress the warp, wind the bobbins and, more and more, sit at the loom themselves. Their names are still the least likely to reach the label.",
-    worn: "When you buy handloom, ask whose hands made it. Every saree we send names its loom.",
-    alt: "A woman seated at a handloom by a window, weaving a length of pink and red silk.",
-    credit: "Film: Mike Sangma / Pexels",
+      "At the pandal the goddess is garlanded, and women gather in white sarees with red borders, the laal paar, to offer flowers and lamps.",
+    worn: "Bengal waits all year for these five days, and dresses for them.",
+    alt: "Women in white-and-red sarees at a Durga Puja pandal, the goddess's idol behind them.",
+    credit: "Film: Tanay kundu / Pexels",
+  },
+  {
+    key: "ritual",
+    kind: "video",
+    src: "/media/hero/ritual.mp4",
+    poster: "/img/hero/ritual.jpg",
+    hues: [],
+    focus: [0.65, 0.55],
+    place: "At the river",
+    weave: "The everyday prayer",
+    deva: "पूजा",
+    weavers:
+      "At dawn by the water, a woman in a red saree sets out her offering. Not every saree is for a celebration; many are for faith.",
+    worn: "Pure silk is the cloth of the temple and the riverbank.",
+    alt: "A woman in a red saree crouched on a riverbank at sunrise, setting out a ritual offering.",
+    credit: "Film: Parth Vishwakarma / Pexels",
+  },
+  {
+    key: "drape",
+    kind: "video",
+    src: "/media/hero/drape.mp4",
+    poster: "/img/hero/drape.jpg",
+    hues: [],
+    focus: [0.55, 0.4],
+    place: "Six yards",
+    weave: "The drape",
+    deva: "साड़ी",
+    weavers:
+      "Unstitched, so it fits every body and every age. Pleated, tucked and thrown over the shoulder, it becomes hers.",
+    worn: "A saree is never outgrown, only handed down.",
+    alt: "A woman swirling the pallu of a yellow saree, fairy lights behind her.",
+    credit: "Film: Yan Krukau / Pexels",
   },
 ];
 
 /* The ticker: what the cloth carries, and who carries it. */
 const values = [
   { deva: "कारीगर", en: "The weaver comes first" },
-  { deva: "हस्तकला", en: "Two weavers, three weeks, one saree" },
+  { deva: "विवाह", en: "The first of a bride's adornments" },
+  { deva: "सखियाँ", en: "Worn among mothers, sisters and friends" },
+  { deva: "उत्सव", en: "Kept for the days that matter" },
+  { deva: "पूजा", en: "Pure silk, fit for a temple" },
   { deva: "अखण्ड", en: "Unstitched, and therefore whole" },
   { deva: "विरासत", en: "Inherited, never replaced" },
-  { deva: "ताना", en: "Thousands of threads, counted by hand" },
-  { deva: "गंगा", en: "Woven on the banks of the Ganga" },
-  { deva: "सौभाग्य", en: "Red for a long married life" },
-];
+]
 
-const handsWord = "hands".split("");
+const zariWord = "remember".split("");
 const pad = (n: number) => String(n).padStart(2, "0");
 ---
 
@@ -235,16 +234,16 @@ const pad = (n: number) => String(n).padStart(2, "0");
     <div class="copy">
       <p class="copy__eyebrow rise" style="--d:0ms">
         <span class="copy__dot" aria-hidden="true"></span>
-        Handwoven by India's weaving families
+        Six yards, one whole life
       </p>
 
       <h1 class="copy__title" id="hero-title">
-        <span class="line"><span class="line__in" style="--d:80ms">Every six yards</span></span>
-        <span class="line"><span class="line__in" style="--d:190ms">begins with a pair</span></span>
+        <span class="line"><span class="line__in" style="--d:80ms">From the loom</span></span>
+        <span class="line"><span class="line__in" style="--d:190ms">to the days you'll</span></span>
         <span class="line"
           ><span class="line__in" style="--d:300ms"
-            >of <em class="zari" aria-label="hands"
-              >{handsWord.map((c, i) => <span class="zari__c" style={`--c:${i}`} aria-hidden="true">{c}</span>)}</em
+            ><em class="zari" aria-label="remember"
+              >{zariWord.map((c, i) => <span class="zari__c" style={`--c:${i}`} aria-hidden="true">{c}</span>)}</em
             >.</span
           ></span
         >
@@ -262,13 +261,13 @@ const pad = (n: number) => String(n).padStart(2, "0");
       </div>
 
       <div class="copy__actions rise" style="--d:600ms">
-        <a class="btn btn--gold copy__cta" href="/craft#weavers">
-          <span>Meet the weavers</span>
+        <a class="btn btn--gold copy__cta" href="/sarees">
+          <span>Shop sarees</span>
           <svg viewBox="0 0 24 24" aria-hidden="true"
             ><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" /></svg
           >
         </a>
-        <a class="btn copy__alt" href="/sarees">Shop handwoven</a>
+        <a class="btn copy__alt" href="/craft#weavers">Meet the weavers</a>
       </div>
     </div>
 

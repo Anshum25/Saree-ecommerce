@@ -1,11 +1,11 @@
 ---
 /**
- * Hero — a brand film in six shots.
+ * Hero — the occasions, filmed like a wedding film.
  *
- * Six short pieces of footage, cut and graded as one film: the silk, the
- * zari, the loom, the pallu, the bride and the folded six yards. Every clip
- * is slowed and given the same warm grade and vignette, so the hero reads
- * as one piece of filmmaking rather than six stock clips.
+ * Six moments a saree is worn for, in the order a family lives them: getting
+ * ready, haldi, mehendi, the pheras, the wedding day and Diwali. Every clip
+ * is slowed and given the same warm grade and vignette, so the six read as
+ * one wedding film rather than six stock clips.
  *
  * The films are drawn through a small WebGL shader so that scenes can change
  * with a weft wipe — rows of the new film are carried across by a gold
@@ -42,111 +42,111 @@ type Scene = {
 
 const scenes: Scene[] = [
   {
-    key: "silk",
+    key: "ready",
     kind: "video",
-    src: "/media/hero/silk.mp4",
-    poster: "/img/hero/silk.jpg",
+    src: "/media/hero/ready.mp4",
+    poster: "/img/hero/ready.jpg",
     hues: [],
-    focus: [0.5, 0.5],
-    place: "Pure silk",
-    weave: "The silk",
-    deva: "रेशम",
+    focus: [0.55, 0.4],
+    place: "The wedding morning",
+    weave: "Getting ready",
+    deva: "शृंगार",
     weavers:
-      "Mulberry silk, spun from the cocoon and dyed deep enough to hold its colour for a lifetime.",
-    worn: "It catches the light differently every time it moves.",
-    alt: "Deep red silk rippling slowly in low light.",
-    credit: "Film: Mikhail Nilov / Pexels",
+      "A mother fastens her daughter's earring. The saree was chosen months ago; this is the hour it is finally worn.",
+    worn: "The first of a bride's adornments is the saree itself.",
+    alt: "A mother in a maroon saree fastening her daughter's earring on the morning of her wedding.",
+    credit: "Film: Capture Point / Pexels",
   },
   {
-    key: "zari",
+    key: "haldi",
     kind: "video",
-    src: "/media/hero/zari.mp4",
-    poster: "/img/hero/zari.jpg",
-    hues: [],
-    focus: [0.5, 0.5],
-    place: "The zari",
-    weave: "Gold, by hand",
-    deva: "ज़री",
-    weavers:
-      "Fine metallic thread worked into the cloth motif by motif, so the pattern sits in the silk, not on it.",
-    worn: "It is why a festive saree catches the lamplight.",
-    alt: "A close view of gold zari embroidery on a dark ground.",
-    credit: "Film: StefWithAnF / Pexels",
-  },
-  {
-    key: "loom",
-    kind: "video",
-    src: "/media/hero/loom.mp4",
-    poster: "/img/hero/loom.jpg",
-    hues: [],
-    focus: [0.5, 0.5],
-    place: "The loom",
-    weave: "Woven by hand",
-    deva: "कारीगर",
-    weavers:
-      "Hands and feet in rhythm on a wooden handloom, one pass of the shuttle at a time, for weeks.",
-    worn: "Every saree we send names the loom it came from.",
-    alt: "A weaver's hands working a wooden handloom strung with a pink warp.",
-    credit: "Film: Natalya Rostun / Pexels",
-  },
-  {
-    key: "pallu",
-    kind: "video",
-    src: "/media/hero/pallu.mp4",
-    poster: "/img/hero/pallu.jpg",
+    src: "/media/hero/haldi.mp4",
+    poster: "/img/hero/haldi.jpg",
     hues: [],
     focus: [0.5, 0.4],
-    place: "The pallu",
-    weave: "The pallu",
-    deva: "पल्लू",
+    place: "Haldi",
+    weave: "Yellow for the haldi",
+    deva: "हल्दी",
     weavers:
-      "The end that falls over the shoulder, where the weaver puts the richest border and the wearer shows it off.",
-    worn: "Drawn across the face, over the head, or let fall: the pallu says the most.",
-    alt: "A woman with mehendi on her hands lifting a yellow saree pallu with a gold border across her face.",
-    credit: "Film: Yan Krukau / Pexels",
+      "Turmeric, marigolds and the women of the family in yellow, the day before the wedding.",
+    worn: "Yellow for luck, worn once and remembered always.",
+    alt: "A bride and her sister in yellow at a haldi ceremony, surrounded by marigold garlands.",
+    credit: "Film: Aman Ragde / Pexels",
   },
   {
-    key: "veil",
+    key: "mehendi",
     kind: "video",
-    src: "/media/hero/veil.mp4",
-    poster: "/img/hero/veil.jpg",
+    src: "/media/hero/mehendi.mp4",
+    poster: "/img/hero/mehendi.jpg",
     hues: [],
-    focus: [0.45, 0.4],
-    place: "The wedding",
-    weave: "The bride",
-    deva: "विवाह",
+    focus: [0.5, 0.4],
+    place: "Mehendi",
+    weave: "The women of the family",
+    deva: "मेहंदी",
     weavers:
-      "Red and gold, half hidden behind a veil. A bride's saree is the first of her adornments, chosen months before the day.",
-    worn: "Kept after the wedding, and one day handed to a daughter.",
-    alt: "A woman in red and gold, partly hidden behind folds of sheer red fabric.",
-    credit: "Film: cottonbro studio / Pexels",
+      "Hands held out for the henna, sarees in yellow and green, and songs from the aunts in the corner.",
+    worn: "A saree is rarely worn alone. It is worn among mothers, sisters and friends.",
+    alt: "Women in yellow sarees at a decorated mehendi, one holding out her hand for henna.",
+    credit: "Film: The Attraction click / Pexels",
   },
   {
-    key: "gold",
+    key: "pheras",
     kind: "video",
-    src: "/media/hero/gold.mp4",
-    poster: "/img/hero/gold.jpg",
+    src: "/media/hero/pheras.mp4",
+    poster: "/img/hero/pheras.jpg",
     hues: [],
     focus: [0.5, 0.5],
-    place: "Six yards",
-    weave: "Kept for a lifetime",
-    deva: "विरासत",
+    place: "The pheras",
+    weave: "Before the sacred fire",
+    deva: "विवाह",
     weavers:
-      "Unstitched, so it fits every body and every age. Folded in muslin between occasions, it outlasts the person who first wore it.",
-    worn: "A saree is never outgrown, only handed down.",
-    alt: "Gold silk folding slowly into itself.",
-    credit: "Film: Artem Podrez / Pexels",
+      "Ghee poured into the fire, red silk and red bangles at its edge. Seven rounds, and a saree she will keep for life.",
+    worn: "Red and gold, for a long and fortunate married life.",
+    alt: "A bride's hennaed hand pouring ghee into the sacred fire, red silk beside it.",
+    credit: "Film: ALTECH Studio's / Pexels",
+  },
+  {
+    key: "wedding",
+    kind: "video",
+    src: "/media/hero/wedding.mp4",
+    poster: "/img/hero/wedding.jpg",
+    hues: [],
+    focus: [0.45, 0.4],
+    place: "Kerala",
+    weave: "The wedding day",
+    deva: "आशीर्वाद",
+    weavers:
+      "Garlands exchanged, petals thrown, the bride in silk with a gold border as the family crowds in to bless them.",
+    worn: "In the South the wedding saree is silk, heavy with gold, and handed down.",
+    alt: "A Kerala bride in a silk saree and garlands beside the groom, her family blessing them.",
+    credit: "Film: anandu mohan / Pexels",
+  },
+  {
+    key: "diwali",
+    kind: "video",
+    src: "/media/hero/diwali.mp4",
+    poster: "/img/hero/diwali.jpg",
+    hues: [],
+    focus: [0.45, 0.45],
+    place: "Diwali",
+    weave: "The festival of lamps",
+    deva: "दीपावली",
+    weavers:
+      "New sarees, the first lamps of the evening, and a plate of diyas carried from room to room.",
+    worn: "Every festival has its saree, and every saree remembers its festivals.",
+    alt: "Two women in sarees carrying a plate of lit diyas on Diwali evening.",
+    credit: "Film: Lara Jameson / Pexels",
   },
 ];
 
 /* The ticker: what the cloth carries, and who carries it. */
 const values = [
-  { deva: "रेशम", en: "Pure silk, fit for a temple" },
-  { deva: "ज़री", en: "Gold worked in by hand" },
+  { deva: "शृंगार", en: "The first of a bride's adornments" },
+  { deva: "हल्दी", en: "Yellow for luck" },
+  { deva: "मेहंदी", en: "Worn among mothers, sisters and friends" },
+  { deva: "विवाह", en: "Red for a long married life" },
+  { deva: "दीपावली", en: "New silk for the festival of lamps" },
   { deva: "कारीगर", en: "The weaver comes first" },
-  { deva: "पल्लू", en: "The pallu says the most" },
-  { deva: "विवाह", en: "The first of a bride's adornments" },
-  { deva: "अखण्ड", en: "Unstitched, and therefore whole" },
   { deva: "विरासत", en: "Inherited, never replaced" },
 ]
 

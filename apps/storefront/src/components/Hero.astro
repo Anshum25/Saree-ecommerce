@@ -1,10 +1,11 @@
 ---
 /**
- * Hero — a saree's journey, in six films.
+ * Hero — sarees, worn together.
  *
- * From the loom to the person it is given to: made, packed, delivered,
- * worn, celebrated and gifted. Every clip is slowed and given the same warm
- * grade and vignette, so the six read as one film.
+ * Six films of women in sarees at the occasions they are made for: friends
+ * at golden hour, sindoor khela, a harvest festival, a dance, a mehendi and
+ * Diwali. Every clip is slowed and given the same warm grade and vignette,
+ * so the six read as one film.
  *
  * The films are drawn through a small WebGL shader so that scenes can change
  * with a weft wipe — rows of the new film are carried across by a gold
@@ -41,111 +42,111 @@ type Scene = {
 
 const scenes: Scene[] = [
   {
-    key: "loom",
+    key: "friends",
     kind: "video",
-    src: "/media/hero/loom.mp4",
-    poster: "/img/hero/loom.jpg",
+    src: "/media/hero/friends.mp4",
+    poster: "/img/hero/friends.jpg",
     hues: [],
-    focus: [0.5, 0.5],
-    place: "Made",
-    weave: "Woven by hand",
-    deva: "कारीगर",
+    focus: [0.5, 0.4],
+    place: "Together",
+    weave: "Friends in silk",
+    deva: "सखियाँ",
     weavers:
-      "Every saree begins on a handloom: a weaver's hands and feet in rhythm, one pass of the shuttle at a time, for weeks.",
-    worn: "Every saree we send names the loom it came from.",
-    alt: "A weaver's hands working a wooden handloom strung with a pink warp.",
-    credit: "Film: Natalya Rostun / Pexels",
+      "Four friends, one evening. Silk in every colour, pleated and pinned, the pallus catching the last of the light.",
+    worn: "A saree is rarely worn alone. It is worn among sisters and friends.",
+    alt: "Four young women in silk of purple, yellow, orange and red walking together at golden hour.",
+    credit: "Film: RDNE Stock project / Pexels",
   },
   {
-    key: "packed",
+    key: "sindoor",
     kind: "video",
-    src: "/media/hero/packed.mp4",
-    poster: "/img/hero/packed.jpg",
+    src: "/media/hero/sindoor.mp4",
+    poster: "/img/hero/sindoor.jpg",
+    hues: [],
+    focus: [0.55, 0.45],
+    place: "Durga Puja",
+    weave: "Sindoor khela",
+    deva: "सिंदूर",
+    weavers:
+      "On the last day of the Puja, women in red-and-white sarees smear sindoor on one another, laughing, before the goddess leaves.",
+    worn: "The red-bordered white saree, worn for the most joyful farewell of the year.",
+    alt: "Women in red-and-white sarees smearing sindoor on each other's faces at Durga Puja.",
+    credit: "Film: Kowsar Ahmed / Pexels",
+  },
+  {
+    key: "harvest",
+    kind: "video",
+    src: "/media/hero/harvest.mp4",
+    poster: "/img/hero/harvest.jpg",
+    hues: [],
+    focus: [0.5, 0.5],
+    place: "The harvest",
+    weave: "Sarees in the fields",
+    deva: "फ़सल",
+    weavers:
+      "Young women in their brightest silks standing in the paddy at harvest, giving thanks for the year's rice.",
+    worn: "Every season has its festival, and every festival has its saree.",
+    alt: "Young women in bright silk sarees standing in a line across a green paddy field.",
+    credit: "Film: Naveen G / Pexels",
+  },
+  {
+    key: "dance",
+    kind: "video",
+    src: "/media/hero/dance.mp4",
+    poster: "/img/hero/dance.jpg",
     hues: [],
     focus: [0.5, 0.45],
-    place: "Packed",
-    weave: "Folded with care",
-    deva: "तह",
+    place: "The celebration",
+    weave: "When the dhol starts",
+    deva: "उत्सव",
     weavers:
-      "Checked by hand, folded along its pleats and laid in tissue, with the weaver's certificate tucked inside.",
-    worn: "Packed the way you would pack an heirloom, because it will become one.",
-    alt: "Hands laying a folded length of cream fabric into tissue paper in a box.",
-    credit: "Film: Kampus Production / Pexels",
+      "A circle of women in saris, pallus tucked at the waist, dancing as the drums pick up.",
+    worn: "Pleated well, a saree moves with you all night.",
+    alt: "A circle of women in orange and yellow saris dancing at an outdoor celebration.",
+    credit: "Film: Bharat Kachave / Pexels",
   },
   {
-    key: "arrives",
+    key: "mehendi",
     kind: "video",
-    src: "/media/hero/arrives.mp4",
-    poster: "/img/hero/arrives.jpg",
+    src: "/media/hero/mehendi.mp4",
+    poster: "/img/hero/mehendi.jpg",
+    hues: [],
+    focus: [0.5, 0.4],
+    place: "Mehendi",
+    weave: "The women of the family",
+    deva: "मेहंदी",
+    weavers:
+      "Hands held out for the henna, sarees in yellow and green, and songs from the aunts in the corner.",
+    worn: "The night before the wedding belongs to the women.",
+    alt: "Women in yellow sarees at a decorated mehendi, one holding out her hand for henna.",
+    credit: "Film: The Attraction click / Pexels",
+  },
+  {
+    key: "diwali3",
+    kind: "video",
+    src: "/media/hero/diwali3.mp4",
+    poster: "/img/hero/diwali3.jpg",
     hues: [],
     focus: [0.5, 0.5],
-    place: "Reaches you",
-    weave: "At your door",
-    deva: "उपहार",
-    weavers:
-      "It arrives in a JAIISHA box, tied with ribbon, insured and tracked to your door anywhere in India.",
-    worn: "Opening it should feel like the occasion has already begun.",
-    alt: "Hands holding a deep red gift box tied with an ivory ribbon and a handwritten tag.",
-    credit: "Film: cottonbro studio / Pexels",
-  },
-  {
-    key: "ready",
-    kind: "video",
-    src: "/media/hero/ready.mp4",
-    poster: "/img/hero/ready.jpg",
-    hues: [],
-    focus: [0.55, 0.4],
-    place: "Worn",
-    weave: "On the wedding morning",
-    deva: "शृंगार",
-    weavers:
-      "A mother fastens her daughter's earring. The saree was chosen months ago; this is the hour it is finally worn.",
-    worn: "Weddings, pujas, receptions: the days a saree is made for.",
-    alt: "A mother in a maroon saree fastening her daughter's earring on the morning of her wedding.",
-    credit: "Film: Capture Point / Pexels",
-  },
-  {
-    key: "diwali",
-    kind: "video",
-    src: "/media/hero/diwali.mp4",
-    poster: "/img/hero/diwali.jpg",
-    hues: [],
-    focus: [0.45, 0.45],
-    place: "Celebrated",
+    place: "Diwali",
     weave: "The festival of lamps",
     deva: "दीपावली",
     weavers:
-      "New silk, the first lamps of the evening, and a plate of diyas carried from room to room.",
-    worn: "Every festival has its saree, and every saree remembers its festivals.",
-    alt: "Two women in sarees carrying a plate of lit diyas on Diwali evening.",
-    credit: "Film: Lara Jameson / Pexels",
-  },
-  {
-    key: "gifted",
-    kind: "video",
-    src: "/media/hero/gifted.mp4",
-    poster: "/img/hero/gifted.jpg",
-    hues: [],
-    focus: [0.5, 0.45],
-    place: "Gifted",
-    weave: "Given to someone you love",
-    deva: "आशीर्वाद",
-    weavers:
-      "To a bride, a mother, a sister on Diwali: a saree is the gift that says the most and is kept the longest.",
-    worn: "And one day, handed down to a daughter.",
-    alt: "Two women in sarees laughing as they exchange gift boxes at a festive table.",
-    credit: "Film: Yan Krukau / Pexels",
+      "Three friends in new silk, lighting candles and laying out flowers on Diwali evening.",
+    worn: "New silk for the festival of lamps, kept for every Diwali after.",
+    alt: "Three young women in festive silk lighting candles and arranging flowers for Diwali.",
+    credit: "Film: RDNE Stock project / Pexels",
   },
 ];
 
 /* The ticker: what the cloth carries, and who carries it. */
 const values = [
-  { deva: "कारीगर", en: "Woven by hand, on a handloom" },
-  { deva: "तह", en: "Folded with care, packed in tissue" },
-  { deva: "उपहार", en: "Delivered across India, insured" },
-  { deva: "शृंगार", en: "The first of a bride's adornments" },
+  { deva: "सखियाँ", en: "Worn among sisters and friends" },
+  { deva: "सिंदूर", en: "Red and white for Durga Puja" },
+  { deva: "उत्सव", en: "Kept for the days that matter" },
+  { deva: "मेहंदी", en: "The night before the wedding" },
   { deva: "दीपावली", en: "New silk for the festival of lamps" },
-  { deva: "आशीर्वाद", en: "The gift that is kept the longest" },
+  { deva: "अखण्ड", en: "Unstitched, and therefore whole" },
   { deva: "विरासत", en: "Inherited, never replaced" },
 ]
 
@@ -233,19 +234,19 @@ const pad = (n: number) => String(n).padStart(2, "0");
     <div class="copy">
       <p class="copy__eyebrow rise" style="--d:0ms">
         <span class="copy__dot" aria-hidden="true"></span>
-        A saree's journey
+        Handwoven sarees, worn together
       </p>
 
       <h1 class="copy__title" id="hero-title">
-        <span class="line"><span class="line__in" style="--d:80ms">From the loom</span></span>
-        <span class="line"><span class="line__in" style="--d:190ms">to the days you'll</span></span>
+        <span class="line"><span class="line__in" style="--d:80ms">For the days</span></span>
         <span class="line"
-          ><span class="line__in" style="--d:300ms"
-            ><em class="zari" aria-label="remember"
+          ><span class="line__in" style="--d:190ms"
+            >you'll <em class="zari" aria-label="remember"
               >{zariWord.map((c, i) => <span class="zari__c" style={`--c:${i}`} aria-hidden="true">{c}</span>)}</em
-            >.</span
+            >,</span
           ></span
         >
+        <span class="line"><span class="line__in" style="--d:300ms">silk you'll keep.</span></span>
       </h1>
 
       <div class="now rise" style="--d:460ms">

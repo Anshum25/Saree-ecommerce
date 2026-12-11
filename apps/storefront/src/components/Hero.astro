@@ -2,8 +2,8 @@
 /**
  * Hero — a campaign film in six shots.
  *
- * Footage from two professionally lit 4K shoots: the bride behind the veil,
- * the drape, the mirror, red and gold, the royal blue pallu and the occasion.
+ * The bride behind the veil, the drape, the weaver at his loom, getting
+ * ready, the royal blue pallu and the bride.
  * Clips are lightly slowed and vignetted only; their own grade is kept.
  *
  * The films are drawn through a small WebGL shader so that scenes can change
@@ -73,36 +73,36 @@ const scenes: Scene[] = [
     credit: "Film: Anastasia Shuraeva / Pexels",
   },
   {
-    key: "mirror",
+    key: "weaver",
     kind: "video",
-    src: "/media/hero/mirror.mp4",
-    poster: "/img/hero/mirror.jpg",
+    src: "/media/hero/weaver.mp4",
+    poster: "/img/hero/weaver.jpg",
     hues: [],
-    focus: [0.5, 0.35],
-    place: "The mirror",
-    weave: "Silk and gold",
-    deva: "शृंगार",
+    focus: [0.5, 0.5],
+    place: "The weaver",
+    weave: "Woven by hand",
+    deva: "कारीगर",
     weavers:
-      "A last look in a gold hand mirror. Red silk, a gold zari border, and nothing else needed.",
-    worn: "Every piece chosen to be kept.",
-    alt: "A woman in a red silk saree with a gold border smiling into a gold hand mirror.",
-    credit: "Film: Anastasia Shuraeva / Pexels",
+      "Before anyone wears it, someone weaves it: zari laid into silk one motif at a time, for weeks, on a handloom.",
+    worn: "Every saree we send names the loom it came from.",
+    alt: "A weaver at a handloom laying gold zari motifs into silk, a spool of gold thread above him.",
+    credit: "Film: Mahmudul Hasan / Pexels",
   },
   {
-    key: "redgold",
+    key: "pinning",
     kind: "video",
-    src: "/media/hero/redgold.mp4",
-    poster: "/img/hero/redgold.jpg",
+    src: "/media/hero/pinning.mp4",
+    poster: "/img/hero/pinning.jpg",
     hues: [],
-    focus: [0.55, 0.4],
-    place: "Red and gold",
-    weave: "Zari, by hand",
-    deva: "ज़री",
+    focus: [0.5, 0.35],
+    place: "Getting ready",
+    weave: "Dressed by her mother",
+    deva: "शृंगार",
     weavers:
-      "Real zari catches the light the way nothing printed can: on the border, on the pallu, on the day itself.",
-    worn: "Handwoven, so no two are quite alike.",
-    alt: "A woman in a red sari with a gold nath and heavy jewellery, looking into the camera.",
-    credit: "Film: cottonbro studio / Pexels",
+      "A mother fixes the last piece of jewellery on her daughter in red silk, the way her own mother once did for her.",
+    worn: "The first of a bride's adornments is the saree itself.",
+    alt: "A mother in royal blue silk fixing the jewellery of her daughter, who wears a red silk saree.",
+    credit: "Film: Anastasia Shuraeva / Pexels",
   },
   {
     key: "pallu",
@@ -121,20 +121,20 @@ const scenes: Scene[] = [
     credit: "Film: Anastasia Shuraeva / Pexels",
   },
   {
-    key: "finale",
+    key: "bride",
     kind: "video",
-    src: "/media/hero/finale.mp4",
-    poster: "/img/hero/finale.jpg",
+    src: "/media/hero/bride.mp4",
+    poster: "/img/hero/bride.jpg",
     hues: [],
-    focus: [0.5, 0.4],
-    place: "The occasion",
-    weave: "For the days that matter",
-    deva: "उत्सव",
+    focus: [0.5, 0.3],
+    place: "The bride",
+    weave: "For the day itself",
+    deva: "विवाह",
     weavers:
-      "Weddings, pujas, receptions and festivals: the days a saree is made for, and remembered by.",
+      "Red and gold, jewellery at her brow and throat, chosen months before for one day she will remember all her life.",
     worn: "Silk you'll keep, for the days you'll remember.",
-    alt: "A woman in red with heavy jewellery standing before figures veiled in red silk.",
-    credit: "Film: cottonbro studio / Pexels",
+    alt: "A bride in red and gold with heavy jewellery and a red veil, smiling to camera.",
+    credit: "Film: Anastasia Shuraeva / Pexels",
   },
 ];
 
@@ -142,10 +142,10 @@ const scenes: Scene[] = [
 const values = [
   { deva: "विवाह", en: "The first of a bride's adornments" },
   { deva: "साड़ी", en: "Six yards, unstitched and whole" },
+  { deva: "कारीगर", en: "Woven by hand, on a handloom" },
   { deva: "शृंगार", en: "Every piece chosen to be kept" },
-  { deva: "ज़री", en: "Real zari, woven by hand" },
   { deva: "पल्लू", en: "Pure silk, fit for a temple" },
-  { deva: "उत्सव", en: "For the days that matter" },
+  { deva: "ज़री", en: "Real zari, woven by hand" },
   { deva: "विरासत", en: "Inherited, never replaced" },
 ]
 

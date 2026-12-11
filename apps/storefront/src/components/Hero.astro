@@ -1,11 +1,11 @@
 ---
 /**
- * Hero — a campaign film in six shots.
+ * Hero — six takes from one professional saree shoot.
  *
- * Footage from two professionally lit 4K shoots, cut as one campaign: the
- * bride, the drape, the trousseau, red and gold, mother and daughter, and
- * the occasion. Clips are lightly slowed and vignetted only; their own
- * grade is kept.
+ * Every film comes from the same studio-lit 4K shoot, so light, colour and
+ * styling match from scene to scene: the drape, getting ready, the mirror,
+ * the pallu, the puja and the bride. Clips are lightly slowed and
+ * vignetted only; their own grade is kept.
  *
  * The films are drawn through a small WebGL shader so that scenes can change
  * with a weft wipe — rows of the new film are carried across by a gold
@@ -42,22 +42,6 @@ type Scene = {
 
 const scenes: Scene[] = [
   {
-    key: "veil",
-    kind: "video",
-    src: "/media/hero/veil.mp4",
-    poster: "/img/hero/veil.jpg",
-    hues: [],
-    focus: [0.55, 0.35],
-    place: "The bride",
-    weave: "Behind the veil",
-    deva: "विवाह",
-    weavers:
-      "Red and gold, half hidden behind sheer silk. The first of a bride's adornments, chosen months before the day.",
-    worn: "Red for a long and fortunate married life.",
-    alt: "A bride in red and gold jewellery half hidden behind folds of sheer red silk.",
-    credit: "Film: cottonbro studio / Pexels",
-  },
-  {
     key: "drape",
     kind: "video",
     src: "/media/hero/drape.mp4",
@@ -74,80 +58,96 @@ const scenes: Scene[] = [
     credit: "Film: Anastasia Shuraeva / Pexels",
   },
   {
-    key: "trousseau",
+    key: "pinning",
     kind: "video",
-    src: "/media/hero/trousseau.mp4",
-    poster: "/img/hero/trousseau.jpg",
+    src: "/media/hero/pinning.mp4",
+    poster: "/img/hero/pinning.jpg",
     hues: [],
-    focus: [0.5, 0.5],
-    place: "The trousseau",
-    weave: "Silk and gold",
+    focus: [0.5, 0.35],
+    place: "Getting ready",
+    weave: "Dressed by her mother",
     deva: "शृंगार",
     weavers:
-      "Silk sarees folded beside an open jewellery box: the trousseau a family builds for a daughter, piece by piece.",
-    worn: "Every piece chosen to be kept.",
-    alt: "Silk sarees in royal blue and red laid beside an open jewellery box.",
+      "A mother fixes the last piece of jewellery on her daughter in red silk, the way her own mother once did for her.",
+    worn: "The first of a bride's adornments is the saree itself.",
+    alt: "A mother in royal blue silk fixing the jewellery of her daughter, who wears a red silk saree.",
     credit: "Film: Anastasia Shuraeva / Pexels",
   },
   {
-    key: "redgold",
+    key: "mirror",
     kind: "video",
-    src: "/media/hero/redgold.mp4",
-    poster: "/img/hero/redgold.jpg",
+    src: "/media/hero/mirror.mp4",
+    poster: "/img/hero/mirror.jpg",
     hues: [],
-    focus: [0.55, 0.4],
-    place: "Red and gold",
-    weave: "Zari, by hand",
+    focus: [0.5, 0.35],
+    place: "The mirror",
+    weave: "Red and gold",
     deva: "ज़री",
     weavers:
-      "Real zari catches the light the way nothing printed can: on the border, on the pallu, on the day itself.",
-    worn: "Handwoven, so no two are quite alike.",
-    alt: "A woman in a red sari with a gold nath and heavy jewellery, looking into the camera.",
-    credit: "Film: cottonbro studio / Pexels",
-  },
-  {
-    key: "handed",
-    kind: "video",
-    src: "/media/hero/handed.mp4",
-    poster: "/img/hero/handed.jpg",
-    hues: [],
-    focus: [0.5, 0.4],
-    place: "Mother and daughter",
-    weave: "Handed down",
-    deva: "विरासत",
-    weavers:
-      "A mother and her daughter, cheek to cheek. The saree one wore is the saree the other will.",
-    worn: "Inherited, never replaced.",
-    alt: "A mother and daughter side by side in bridal jewellery and red and ivory silk.",
+      "A last look in a gold hand mirror. Red silk, a gold zari border, and nothing else needed.",
+    worn: "Real zari catches the light the way nothing printed can.",
+    alt: "A woman in a red silk saree with a gold border smiling into a gold hand mirror.",
     credit: "Film: Anastasia Shuraeva / Pexels",
   },
   {
-    key: "finale",
+    key: "pallu",
     kind: "video",
-    src: "/media/hero/finale.mp4",
-    poster: "/img/hero/finale.jpg",
+    src: "/media/hero/pallu.mp4",
+    poster: "/img/hero/pallu.jpg",
     hues: [],
-    focus: [0.5, 0.4],
-    place: "The occasion",
-    weave: "For the days that matter",
-    deva: "उत्सव",
+    focus: [0.5, 0.35],
+    place: "The pallu",
+    weave: "Royal blue silk",
+    deva: "पल्लू",
     weavers:
-      "Weddings, pujas, receptions and festivals: the days a saree is made for, and remembered by.",
+      "The pallu drawn over the head, a lotus on the puja plate. Blue silk with a gold border, worn for the gods.",
+    worn: "Pure silk, fit for a temple.",
+    alt: "A woman in a royal blue silk saree, the pallu over her head, holding a puja plate with a lotus.",
+    credit: "Film: Anastasia Shuraeva / Pexels",
+  },
+  {
+    key: "puja",
+    kind: "video",
+    src: "/media/hero/puja.mp4",
+    poster: "/img/hero/puja.jpg",
+    hues: [],
+    focus: [0.5, 0.35],
+    place: "The puja",
+    weave: "Mother and daughter",
+    deva: "पूजा",
+    weavers:
+      "Mother in blue, daughter in red, both pallus over their heads as they offer the lotus together.",
+    worn: "The saree one wore is the saree the other will.",
+    alt: "A mother in blue silk and her daughter in red silk, pallus over their heads, offering a lotus at a puja.",
+    credit: "Film: Anastasia Shuraeva / Pexels",
+  },
+  {
+    key: "bride",
+    kind: "video",
+    src: "/media/hero/bride.mp4",
+    poster: "/img/hero/bride.jpg",
+    hues: [],
+    focus: [0.5, 0.3],
+    place: "The bride",
+    weave: "For the day itself",
+    deva: "विवाह",
+    weavers:
+      "Red and gold, jewellery at her brow and throat, chosen months before for one day she will remember all her life.",
     worn: "Silk you'll keep, for the days you'll remember.",
-    alt: "A woman in red with heavy jewellery standing before figures veiled in red silk.",
-    credit: "Film: cottonbro studio / Pexels",
+    alt: "A bride in red and gold with heavy jewellery and a red veil, smiling to camera.",
+    credit: "Film: Anastasia Shuraeva / Pexels",
   },
 ];
 
 /* The ticker: what the cloth carries, and who carries it. */
 const values = [
   { deva: "साड़ी", en: "Six yards, unstitched and whole" },
-  { deva: "विवाह", en: "The first of a bride's adornments" },
-  { deva: "शृंगार", en: "Every piece chosen to be kept" },
+  { deva: "शृंगार", en: "The first of a bride's adornments" },
   { deva: "ज़री", en: "Real zari, woven by hand" },
+  { deva: "पल्लू", en: "Pure silk, fit for a temple" },
+  { deva: "पूजा", en: "Worn for the gods, and for family" },
+  { deva: "विवाह", en: "Red for a long married life" },
   { deva: "विरासत", en: "Inherited, never replaced" },
-  { deva: "उत्सव", en: "For the days that matter" },
-  { deva: "कारीगर", en: "The weaver comes first" },
 ]
 
 const zariWord = "remember".split("");

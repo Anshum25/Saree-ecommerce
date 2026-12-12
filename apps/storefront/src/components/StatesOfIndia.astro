@@ -8,8 +8,8 @@
  * endless marquee that pauses while someone hovers or focuses a card; under
  * prefers-reduced-motion it stays still and scrolls by hand instead.
  *
- * Films: Pexels Licence (credited on each card). Each plays only while on
- * screen; the poster frame stands in until then and under reduced motion.
+ * Photographs: Unsplash Licence (credited on each card). Every one shows
+ * someone wearing the saree, in or from the state it stands for.
  */
 
 type State = {
@@ -21,7 +21,6 @@ type State = {
   how: string;
   worn: string;
   image: string;
-  video: string;
   alt: string;
   credit: string;
 };
@@ -35,10 +34,9 @@ const states: State[] = [
     drape: "Nivi, pallu over the head",
     how: "Pleats tucked at the front and the heavy zari pallu drawn up over the head, the way a bride walks into her new home.",
     worn: "Weddings, and the first Karwa Chauth",
-    image: "/img/states/uttar-pradesh.jpg",
-    video: "/media/states/uttar-pradesh.mp4",
-    alt: "A woman in a teal silk saree with a zari border on the steps of an old haveli.",
-    credit: "Anil Sharma / Pexels",
+    image: "/img/states/uttar-pradesh.webp",
+    alt: "A woman in a deep purple saree with gold motifs resting against her partner beside the Ganga in Varanasi.",
+    credit: "ARTO SURAJ / Unsplash",
   },
   {
     key: "west-bengal",
@@ -48,10 +46,9 @@ const states: State[] = [
     drape: "Atpoure",
     how: "Wide box pleats, the pallu brought over the left shoulder and back across the right, with a ring of keys tied to its end.",
     worn: "Durga Puja, and sindoor khela on Bijoya Dashami",
-    image: "/img/states/west-bengal.jpg",
-    video: "/media/states/west-bengal.mp4",
-    alt: "A woman in a red-and-white saree dancing with a smoking dhunuchi at Durga Puja.",
-    credit: "Sunannya Das / Pexels",
+    image: "/img/states/west-bengal.webp",
+    alt: "A smiling woman in a red and white saree standing in an old shuttered doorway in Kolkata.",
+    credit: "Monojit Dutta / Unsplash",
   },
   {
     key: "maharashtra",
@@ -61,10 +58,9 @@ const states: State[] = [
     drape: "Nauvari, nine yards",
     how: "Nine yards tucked between the legs like a dhoti, the kashta, so a woman could ride, work and dance in it. Worn with a pearl nath.",
     worn: "Weddings, Gudi Padwa and Ganeshotsav",
-    image: "/img/states/maharashtra.jpg",
-    video: "/media/states/maharashtra.mp4",
-    alt: "A Ganesh idol carried through crowds during Ganeshotsav in Mumbai.",
-    credit: "Vinay Mayekar / Pexels",
+    image: "/img/states/maharashtra.webp",
+    alt: "A Maharashtrian bride in Pune wearing a purple and orange silk saree, a mundavalya across her brow, a nath and green bangles.",
+    credit: "Akash Gurle / Unsplash",
   },
   {
     key: "tamil-nadu",
@@ -74,10 +70,9 @@ const states: State[] = [
     drape: "Madisar, for the bride",
     how: "Heavy silk with a contrasting border woven separately and interlocked by hand. Brahmin brides wear it as the nine-yard madisar.",
     worn: "Weddings, Pongal and temple festivals",
-    image: "/img/states/tamil-nadu.jpg",
-    video: "/media/states/tamil-nadu.mp4",
-    alt: "A folded red silk saree crowned with jasmine, laid out for a South Indian wedding.",
-    credit: "RECALL FROM THE FUTURE / Pexels",
+    image: "/img/states/tamil-nadu.webp",
+    alt: "A Tamil bride in a purple and gold silk saree with temple jewellery and flowers in her hair.",
+    credit: "Bella Pon Fruitsia / Unsplash",
   },
   {
     key: "kerala",
@@ -87,10 +82,9 @@ const states: State[] = [
     drape: "Mundum neriyathum",
     how: "Two pieces of cream handloom with a gold kasavu border: the mundu at the waist, the neriyathu tucked in and laid over the shoulder.",
     worn: "Onam and Vishu, and temple weddings",
-    image: "/img/states/kerala.jpg",
-    video: "/media/states/kerala.mp4",
-    alt: "Two women in cream and gold kasavu sarees dancing down a leafy lane.",
-    credit: "Mayank Sharma / Pexels",
+    image: "/img/states/kerala.webp",
+    alt: "Three women in cream and gold kasavu sarees standing together by a laterite wall at Onam.",
+    credit: "pranav ck / Unsplash",
   },
   {
     key: "assam",
@@ -100,10 +94,9 @@ const states: State[] = [
     drape: "Mekhela chador",
     how: "A mekhela wrapped and pleated at the waist, the chador draped over it. Muga silk is golden by nature and grows richer with every wash.",
     worn: "Bihu, weddings and the gift of a gamosa",
-    image: "/img/states/assam.jpg",
-    video: "/media/states/assam.mp4",
-    alt: "Women in mekhela chador performing a household ritual in Assam.",
-    credit: "Malabika Borah / Pexels",
+    image: "/img/states/assam.webp",
+    alt: "Women in cream and red mekhela chador dancing Bihu on the grass in Assam.",
+    credit: "Rohit Dey / Unsplash",
   },
 ];
 ---
@@ -136,23 +129,20 @@ const states: State[] = [
             states.map((s, i) => (
               <li class="state">
                 <figure class="state__media">
-                  <video
-                    src={s.video}
-                    poster={s.image}
-                    muted
-                    loop
-                    playsinline
-                    preload="none"
-                    aria-label={copy === 0 ? s.alt : undefined}
-                    aria-hidden={copy === 1 ? "true" : undefined}
-                    data-state-film
+                  <img
+                    src={s.image}
+                    alt={copy === 0 ? s.alt : ""}
+                    width="900"
+                    height="1200"
+                    loading="lazy"
+                    decoding="async"
                   />
                   <figcaption class="state__tag">
                     <span class="state__no">{String(i + 1).padStart(2, "0")}</span>
                     <span class="state__name">{s.state}</span>
                     <span class="state__name-deva" lang="hi">{s.deva}</span>
                   </figcaption>
-                  <span class="state__credit">Film: {s.credit}</span>
+                  <span class="state__credit">Photo: {s.credit}</span>
                 </figure>
 
                 <div class="state__body">
@@ -176,25 +166,6 @@ const states: State[] = [
     </div>
   </div>
 </section>
-
-<script>
-  /* Films play only while their card is on screen, and not at all for
-     anyone who asks for less motion. */
-  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const io = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((e) => {
-        const v = e.target as HTMLVideoElement;
-        if (e.isIntersecting && !reduce.matches) {
-          v.preload = "auto";
-          v.play().catch(() => {});
-        } else v.pause();
-      });
-    },
-    { rootMargin: "0px 200px" },
-  );
-  document.querySelectorAll<HTMLVideoElement>("[data-state-film]").forEach((v) => io.observe(v));
-</script>
 
 <style>
   .states {
@@ -309,7 +280,7 @@ const states: State[] = [
     background: var(--bg-sunk);
   }
 
-  .state__media video {
+  .state__media img {
     display: block;
     width: 100%;
     height: 100%;
@@ -317,7 +288,7 @@ const states: State[] = [
     transition: scale 1.2s var(--ease-out-soft);
   }
 
-  .state:hover .state__media video {
+  .state:hover .state__media img {
     scale: 1.05;
   }
 
@@ -430,7 +401,7 @@ const states: State[] = [
 
   /* Still, and scrolled by hand, for anyone who asks for less motion. */
   @media (prefers-reduced-motion: reduce) {
-    .state__media video {
+    .state__media img {
       transition: none;
     }
     .states__marquee {
